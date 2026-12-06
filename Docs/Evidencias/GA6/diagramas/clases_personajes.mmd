@@ -1,0 +1,50 @@
+classDiagram
+  direction LR
+  class CharacterDefinition {
+    +string id
+    +string displayName
+    +string role
+    +int speed
+    +int grip
+    +int power
+    +string kartModel
+    +string pilotModel
+  }
+  class PlayerKartController {
+    -float moveSpeed = 35
+    -float turnSpeed = 160
+    -float jumpForce = 12
+    -bool isGrounded
+    +bool ControlLocked
+    +ApplyCharacterStats(speed, grip, power)
+    +ApplySpeedBoost(multiplier, duration)
+  }
+  class KartHealthSpeed {
+    -float maxHealth = 100
+    -float hitDamage = 15
+    -float slowFactor = 0.6
+    +bool IsDown
+    +ApplyVillainHit(damage)
+  }
+  class VillainBoss {
+    -float gapTarget = 26
+    -int beatsPerShot = 2
+    -float damage = 15
+    +AttackKind Direct, Burst, Mine, Barrier
+  }
+  class BotKartAI {
+    -float obstacleLookAhead = 8
+    -float jumpCooldown = 0.25
+  }
+  class PilotAnimator {
+    +float Steer
+    +bool Boosting
+    +bool Down
+    +Celebrate(seconds)
+    +PlayHit()
+  }
+  CharacterDefinition ..> PlayerKartController : configura
+  PlayerKartController *-- KartHealthSpeed
+  PlayerKartController *-- PilotAnimator
+  BotKartAI --> PlayerKartController : conduce
+  VillainBoss ..> KartHealthSpeed : ataca

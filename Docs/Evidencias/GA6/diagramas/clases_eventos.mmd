@@ -1,0 +1,35 @@
+classDiagram
+  direction TB
+  class CheckpointComponent {
+    -bool reached
+    +bool Reached
+  }
+  class LevelGoalTrigger {
+    +int LevelNumber
+    +const float GraceSeconds = 6
+    -float graceTimer
+  }
+  class PrizePickup {
+    +float BoostMultiplier = 1.5
+    +float BoostDuration = 2
+    +bool Collected
+  }
+  class SpeedPadComponent {
+    +float BoostMultiplier = 1.6
+    +float BoostDuration = 1.2
+  }
+  class RespawnOnFall {
+    -float fallThreshold = -10
+    -float respawnCooldown = 0.5
+  }
+  class CutsceneController {
+    -float escapeDuration = 1.8
+    -int pendingLevel
+    +bool IsPlaying
+  }
+  class LevelTransition {
+    +static bool IsPlaying
+    +Play(clearedLevel, onDone)
+  }
+  LevelGoalTrigger --> CutsceneController : meta alcanzada
+  CutsceneController --> LevelTransition : dominio superado

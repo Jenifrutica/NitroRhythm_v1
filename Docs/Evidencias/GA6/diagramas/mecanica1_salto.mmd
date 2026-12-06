@@ -1,0 +1,18 @@
+flowchart TD
+  A([Inicio]) --> B[/El jugador pulsa W para acelerar/]
+  B --> C[El kart avanza por la plataforma a velocidad crucero, al ritmo de la música]
+  C --> D{¿Hueco o rampa adelante?}
+  D -- No --> M{¿Llegó a la meta?}
+  D -- Sí --> E{¿Toca el suelo?}
+  E -- No --> C
+  E -- Sí --> F[/El jugador pulsa ESPACIO en el pulso de la música/]
+  F --> G[Aplicar impulso vertical al kart: fuerza de salto de 11 a 15 según el piloto]
+  G --> H{¿Aterriza en la plataforma?}
+  H -- No --> I[El kart cae al vacio]
+  I --> J[Reaparecer en el último checkpoint activado]
+  J --> C
+  H -- Sí --> K[Animación de aterrizaje: el kart se aplasta y recupera su forma]
+  K --> M
+  M -- No --> C
+  M -- Sí --> N[/Mostrar animación DOMINIO SUPERADO/]
+  N --> Z([Fin: objetivo logrado, el jugador supera el dominio y pasa al siguiente])

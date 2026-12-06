@@ -1,0 +1,16 @@
+flowchart TD
+  A([Inicio]) --> B[Vox Null corre delante del jugador a una distancia de 26 m]
+  B --> C[El villano lanza un ataque cada 2 pulsos de la música]
+  C --> D[/Se marca en el suelo, en rojo, donde caerá el proyectil/]
+  D --> D2[/El jugador gira con A y D o salta con ESPACIO para salir de la marca/]
+  D2 --> E{¿Esquivó a tiempo?}
+  E -- Sí --> F[El proyectil cae sin causar daño]
+  F --> M{¿Llegó a la meta?}
+  E -- No --> G[Impacto: el piloto pierde 15 puntos de vida y 40 % de velocidad durante 3 s]
+  G --> H{¿Vida mayor que 0?}
+  H -- Sí --> M
+  H -- No --> I[K.O.: el kart queda bloqueado y se muestra una cuenta regresiva de 5 s]
+  I --> J[El piloto revive en el último checkpoint con la vida completa]
+  J --> M
+  M -- No --> C
+  M -- Sí --> Z([Fin: objetivo logrado, el piloto llega a la meta y el villano escapa al siguiente dominio])

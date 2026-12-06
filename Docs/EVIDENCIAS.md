@@ -105,3 +105,17 @@ En `Downloads/Evidencias_GA5_NitroRhythm/` hay dos carpetas sueltas `AA4-Infogra
   usuarios reales: limpiar respuestas, repetir y reemplazar
   `Docs/Analitica/respuestas_raw.csv` + regenerar.
 - Enlaces y estado también en `Docs/Evidencias/ENLACES_EVIDENCIAS.md`.
+
+---
+
+# GA6-220501088 · Requisitos, algoritmos y técnicas de diseño
+
+| Evidencia | Entregable | Archivos | Cómo se genera |
+| :-- | :-- | :-- | :-- |
+| **AA1-EV01** Informe de requisitos y metodología | PDF (+ DOCX editable) | `Docs/Evidencias/GA6/GA6-220501088-AA1-EV01_Informe_Planeacion_*` | `python3 Docs/Tools/docs/make_ga6_aa1.py` + `soffice --convert-to pdf` |
+| **AA2-EV01** Diagramas de flujo de 3 mecánicas | 3 JPEG | `Docs/Evidencias/GA6/diagramas/GA6-220501088-AA2-EV01_Diagrama{1,2,3}_*.jpg` (fuentes `.mmd`) | `Docs/Tools/docs/render_flowcharts.js` (Mermaid) |
+| **AA3-EV01** Informe de técnicas de diseño (personajes, eventos, mecánicas, clases) | PDF (+ DOCX) | `Docs/Evidencias/GA6/GA6-220501088-AA3-EV01_Informe_Tecnicas_Diseno_*` | `python3 Docs/Tools/docs/make_ga6_aa3.py` + `soffice` |
+
+Copias listas para subir en `SENA/NitroRythm/Entregas/GA6-AA{1,2,3}-EV01/`. Formato según
+`~/SENA/DATOS_BASE_EVIDENCIAS_SENA.txt` (Arial 12, 1,5, A4, márgenes 2,5 cm, portada en tres
+bloques). El presupuesto del AA1 es una estimación (tarifas de referencia en el script).

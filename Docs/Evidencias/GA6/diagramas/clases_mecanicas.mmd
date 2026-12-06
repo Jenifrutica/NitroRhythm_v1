@@ -1,0 +1,50 @@
+classDiagram
+  direction LR
+  class GameSession {
+    +GameMode Mode
+    +int CurrentLevelIndex
+    +int LastScore
+    +float LastTime
+    +UserSong UserSong
+    +AdvanceLevel() bool
+  }
+  class AudioAnalysisResult {
+    +float bpm
+    +int beatCount
+    +float duration
+    +float[] bassEnergy
+    +float[] trebleEnergy
+  }
+  class UserSong {
+    +string Name
+    +float[] Samples
+    +int SampleRate
+    +GetSection(index, count)
+  }
+  class ProceduralTrackBuilder {
+    +Build(analysis, level, startX) ProceduralTrackPlan
+  }
+  class ProceduralTrackPlan {
+    +float bpm
+    +float cruiseSpeed = 34
+    +List~TrackSegment~ segments
+    +List~float~ beatXs
+  }
+  class TrackSegment {
+    +float startX
+    +float length
+    +float gap
+    +bool hasJumpPad
+    +ObstacleKind obstacleKind
+  }
+  class BadReward {
+    -float damage = 15
+    -float flightTime = 1.1
+    -float impactRadius = 2.4
+    +bool IsMine
+  }
+  GameSession o-- UserSong
+  UserSong *-- AudioAnalysisResult
+  ProceduralTrackBuilder ..> AudioAnalysisResult : lee
+  ProceduralTrackBuilder ..> ProceduralTrackPlan : crea
+  ProceduralTrackPlan *-- TrackSegment

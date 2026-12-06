@@ -1,0 +1,17 @@
+flowchart TD
+  A([Inicio]) --> B[/En la selección de piloto, el jugador pulsa TU CANCIÓN/]
+  B --> C[/El jugador elige un archivo de audio de su equipo/]
+  C --> D{¿Archivo válido y de 15 s o más?}
+  D -- No --> E[/Mostrar mensaje de error/]
+  E --> C
+  D -- Sí --> F[Convertir el audio a mono]
+  F --> G[Analizar la canción: BPM, graves y agudos de cada pulso]
+  G --> H[Dividir la canción en 7 tramos, uno por dominio]
+  H --> I[/El jugador pulsa INICIAR CARRERA/]
+  I --> J[Tomar el tramo de la canción del dominio actual]
+  J --> K[Generar la pista: graves fuertes crean huecos y saltos, agudos crean obstáculos, el BPM fija el largo de cada plataforma]
+  K --> L[Reproducir el tramo desde el pulso 0 cuando arranca la carrera]
+  L --> N{¿Quedan dominios?}
+  N -- Sí --> O[Pasar al siguiente dominio]
+  O --> J
+  N -- No --> Z([Fin: objetivo logrado, el jugador completa la campaña con la pista armada a partir de su canción])
