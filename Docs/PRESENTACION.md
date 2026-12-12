@@ -6,6 +6,7 @@ Duración sugerida: **7 a 9 minutos** de demostración en vivo.
 
 - [ ] Usar la **versión de escritorio** si hay computador propio (más fluida): `Builds/Linux` o
       `Builds/Windows`; o la **web** servida en local (`python3 -m http.server` en `Builds/WebGL`).
+- [ ] Sin instalar nada: jugar en https://jenifrutica.github.io/NitroRhythm_v1/ (Chrome/Edge/Firefox de escritorio).
 - [ ] Probar el sonido (la música es parte de la mecánica).
 - [ ] Tener a mano una canción corta en MP3 (1 a 3 minutos) para mostrar **TU CANCIÓN**.
 - [ ] Pantalla en 16:9 (1920x1080 o 1280x720).

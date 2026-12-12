@@ -9,6 +9,9 @@ Prototipo funcional desarrollado en **Unity 6 (URP)** como evidencia del program
 **Tecnología en Desarrollo de Videojuegos y Entornos Interactivos — SENA**
 (GA5-220501087).
 
+**▶ Jugar en el navegador:** https://jenifrutica.github.io/NitroRhythm_v1/  
+**⬇ Descargas (Windows, Linux, macOS, Web):** https://github.com/Jenifrutica/NitroRhythm_v1/releases/tag/v1.8
+
 ---
 
 

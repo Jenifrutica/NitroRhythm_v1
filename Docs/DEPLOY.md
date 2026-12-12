@@ -28,7 +28,7 @@ Salida en `$PROJECT/Builds/`: `Linux/`, `Windows/`, `macOS/NitroRhythm.app`, `We
 La build usa **Brotli con “decompression fallback”**: funciona en cualquier hosting estático,
 sin configurar cabeceras. Antes de publicar, **jugarla** con `Docs/Tools/docs/webgl_song_test.js`.
 
-### Opción A — GitHub Pages (gratis, mismo repositorio)
+### Opción A — GitHub Pages (gratis, mismo repositorio) — **activa: https://jenifrutica.github.io/NitroRhythm_v1/**
 1. Crear una rama `gh-pages` solo con el contenido de `Builds/WebGL/`:
    ```bash
    cd "$PROJECT/Builds/WebGL"

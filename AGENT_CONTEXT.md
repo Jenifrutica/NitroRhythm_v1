@@ -20,7 +20,8 @@
   jugador**, pista al compás, pilotos con huesos y animaciones, transición 2D y ejecutables
   Linux/Windows/macOS/Web (ronda 6), historia animada, logo, créditos y atajos de demo (ronda 7), cuenta regresiva, efectos del kart, tráiler y portada (ronda 8), secciones de ritmo por dominio (baldosas estilo Tiles Hop, vuelo, pinchos/muros/tambores al compás), doble salto, planeo, juez ¡PERFECTO!/combo, Encrucijada y jefe final (ronda 9, v1.8). Pruebas: ver §6.
 - **Repo:** https://github.com/Jenifrutica/NitroRhythm_v1 (público) · `main` limpio.
-- **Release:** https://github.com/Jenifrutica/NitroRhythm_v1/releases/tag/v1.7 (Web, Windows, Linux, macOS)
+- **Jugar en línea:** https://jenifrutica.github.io/NitroRhythm_v1/ (GitHub Pages, rama `gh-pages` = contenido de `Builds/WebGL`)
+- **Release:** https://github.com/Jenifrutica/NitroRhythm_v1/releases/tag/v1.8 (Web, Windows, Linux, macOS)
 
 ### Primeros 10 minutos (haz esto)
 
@@ -316,5 +317,6 @@ Ver `Docs/PENDING.md` para el detalle. Resumen:
 ## 11. Enlaces
 
 - Repo: https://github.com/Jenifrutica/NitroRhythm_v1
-- Último Release publicado: https://github.com/Jenifrutica/NitroRhythm_v1/releases/tag/v1.7 (v1.8 = ronda 9, local)
+- Release v1.8: https://github.com/Jenifrutica/NitroRhythm_v1/releases/tag/v1.8
+- Juego web público: https://jenifrutica.github.io/NitroRhythm_v1/
 - Release v1.0 (referencia “antes”): https://github.com/Jenifrutica/NitroRhythm_v1/releases/tag/v1.0-prototype
