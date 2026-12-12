@@ -36,6 +36,25 @@ classDiagram
     +float gap
     +bool hasJumpPad
     +ObstacleKind obstacleKind
+    +TrackFeature feature
+    +float[] lanes
+  }
+  class BeatClock {
+    <<static>>
+    +float SecondsPerBeat
+    +float Beat
+    +OffsetToNearestBeat() float
+  }
+  class RhythmJudge {
+    <<static>>
+    +const float PerfectWindow = 0.14
+    +const float GoodWindow = 0.28
+    +JudgeNow(kart) RhythmGrade
+    +Multiplier(combo) int
+  }
+  class RhythmDirector {
+    +float BossDissonance = 100
+    +Say(speaker, text)
   }
   class BadReward {
     -float damage = 15
@@ -48,3 +67,6 @@ classDiagram
   ProceduralTrackBuilder ..> AudioAnalysisResult : lee
   ProceduralTrackBuilder ..> ProceduralTrackPlan : crea
   ProceduralTrackPlan *-- TrackSegment
+  RhythmJudge ..> BeatClock : mide el pulso
+  RhythmDirector ..> RhythmJudge : escucha Judged
+  ProceduralTrackBuilder ..> TrackSegment : coloca secciones de ritmo

@@ -1,5 +1,5 @@
 classDiagram
-  direction TB
+  direction LR
   class CheckpointComponent {
     -bool reached
     +bool Reached
@@ -31,5 +31,33 @@ classDiagram
     +static bool IsPlaying
     +Play(clearedLevel, onDone)
   }
+  class HopTile {
+    +HopTile Next
+    +float HalfWidth = 2
+    +Variant Kind
+    +Land(kart)
+    +Reveal()
+  }
+  class FlightRing {
+    +Color Accent
+    +NextAhead(x) FlightRing
+  }
+  class BeatGate {
+    +int[] OpenLanes
+    +float Height = 2.6
+    +OpenLaneAt(beat) int
+  }
+  class RhythmHazard {
+    +float Damage = 8
+    +bool Armed
+    +float Cooldown = 1
+  }
+  class StoryScreen {
+    +static bool IsPlaying
+    +Play(story, onDone)
+  }
+  HopTile --> HopTile : siguiente pulso
+  BeatGate ..> RhythmHazard : carriles cerrados
   LevelGoalTrigger --> CutsceneController : meta alcanzada
   CutsceneController --> LevelTransition : dominio superado
+  LevelTransition --> StoryScreen : Encrucijada antes del dominio 7

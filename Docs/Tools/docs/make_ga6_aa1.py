@@ -136,16 +136,33 @@ ITERATIONS = [
         "extra_cost": 0,
     },
     {
-        "n": 8, "name": "Publicación y versión móvil (planeada)",
-        "dates": "1 al 19 de diciembre de 2026 (3 semanas)", "weeks": 3, "hours": 50,
-        "goal": "Publicar el juego en itch.io y preparar una versión para Android con controles táctiles.",
+        "n": 8, "name": "Carrera al ritmo, narrativa y publicación web",
+        "dates": "23 de noviembre al 12 de diciembre de 2026 (3 semanas)", "weeks": 3, "hours": 62,
+        "goal": "Que el jugador tenga que sincronizarse con la música (no solo esquivar al villano), contar la historia completa de la Guía 2 y publicar el juego en un enlace público.",
+        "tasks": [
+            "Secciones de ritmo por dominio: baldosas flotantes que se saltan en cada pulso, vuelo por anillos, pinchos, muros de sonido, tambores y plataformas que caen al compás.",
+            "Doble salto, planeo y juez de ritmo (¡PERFECTO!, BIEN, FUERA DE RITMO) con combo y turbo; jefe final que se debilita con los perfectos.",
+            "Historia animada 2D (profecía, Encrucijada con elección, final), diálogos por dominio, cuenta regresiva, efectos y tráiler.",
+            "Publicar el juego web en GitHub Pages y el Release v1.8 para Windows, Linux, macOS y web.",
+        ],
+        "deliverables": ["Release v1.8 con 4 plataformas", "Juego web público (GitHub Pages)", "93 pruebas automáticas (0 fallos) y tráiler"],
+        "risks": [
+            ("Las nuevas secciones hacen el juego demasiado difícil.", "Primer dominio con menos secciones, tramo inicial seguro y una prueba que verifica que el bot cruza las baldosas."),
+            ("La build web pública no carga en el servidor (compresión).", "Compresión Brotli con descompresión en el navegador y prueba automática sobre la URL pública."),
+        ],
+        "extra_cost": 0,
+    },
+    {
+        "n": 9, "name": "Versión móvil y retroalimentación de jugadores (planeada)",
+        "dates": "11 al 29 de enero de 2027 (3 semanas)", "weeks": 3, "hours": 50,
+        "goal": "Llevar el juego a Android con controles táctiles, publicarlo también en itch.io y recoger la opinión de jugadores reales sobre la versión final.",
         "tasks": [
             "Crear la página del juego en itch.io (web y descargas).",
-            "Instalar el módulo de Android y adaptar los controles a pantalla táctil.",
+            "Instalar el módulo de Android y adaptar los controles a pantalla táctil (deslizar para cambiar de carril, tocar para saltar).",
             "Probar el rendimiento en un teléfono de gama media.",
-            "Recolectar la opinión de jugadores reales y planear ajustes.",
+            "Aplicar una nueva prueba con usuarios sobre la v1.8 y planear ajustes.",
         ],
-        "deliverables": ["Página pública del juego", "APK de prueba para Android", "Informe de retroalimentación"],
+        "deliverables": ["Página en itch.io", "APK de prueba para Android", "Informe de retroalimentación"],
         "risks": [
             ("El juego no rinde en teléfonos de gama media.", "Reducir partículas, sombras y resolución en la calidad móvil."),
             ("El multijugador en un solo teclado no se adapta a pantalla táctil.", "Ofrecer en móvil solo los modos de 1 jugador y Jugador + Bot."),
@@ -184,7 +201,7 @@ def build():
     h(doc, "1. Introducción", 1)
     para(doc, "NitroRhythm es un videojuego de carreras arcade en 3D, desarrollado en Unity 6, en el que la pista se construye a partir de la música: los golpes graves abren huecos y saltos, los agudos colocan obstáculos y el tempo (BPM) marca el ritmo de las plataformas. Los héroes Lyra Pulse y Karel Volt persiguen al villano Vox Null a través de siete dominios musicales para restaurar la armonía del reino.")
     para(doc, "Planificar la producción de un videojuego con un método ágil es importante porque los requisitos cambian durante el desarrollo: una mecánica que parecía divertida en el papel puede no serlo al jugarla, una prueba con usuarios puede revelar problemas de interfaz y una plataforma de destino (por ejemplo, el navegador) puede imponer limitaciones técnicas. Los métodos ágiles dividen el trabajo en iteraciones cortas que terminan con un incremento jugable, lo que permite probar, aprender y ajustar el rumbo sin perder lo ya construido.")
-    para(doc, "Este informe presenta la planeación de la producción de NitroRhythm con SCRUM: los requisitos del producto, ocho iteraciones con su objetivo, tareas, recursos, cronograma, entregables, presupuesto y riesgos. Las iteraciones 1 a 7 corresponden a la producción del prototipo actual (versión 1.5, publicada para web, Windows, Linux y macOS) y la iteración 8 planea la publicación y la versión móvil.")
+    para(doc, "Este informe presenta la planeación de la producción de NitroRhythm con SCRUM: los requisitos del producto, nueve iteraciones con su objetivo, tareas, recursos, cronograma, entregables, presupuesto y riesgos. Las iteraciones 1 a 8 corresponden a la producción del juego actual (versión 1.8, publicada para Windows, Linux, macOS y web, con enlace público en https://jenifrutica.github.io/NitroRhythm_v1/) y la iteración 9 planea la versión móvil y una nueva prueba con usuarios.")
 
     h(doc, "2. Metodología seleccionada: SCRUM", 1)
     para(doc, "Se compararon dos metodologías ágiles: **SUM**, propuesta específicamente para videojuegos (fases de concepto, planificación, elaboración, beta y cierre, con gestión de riesgos continua) y **SCRUM**, un marco de trabajo general basado en sprints de duración fija. Se selecciona **SCRUM** porque el proyecto lo desarrolla una sola persona con apoyo de herramientas, se beneficia de iteraciones cortas con un incremento jugable al final de cada una y necesita una pila de requisitos priorizada que pueda cambiar después de cada prueba. De SUM se toma la práctica de registrar y mitigar los riesgos en cada iteración.")
@@ -214,18 +231,21 @@ def build():
         ["R12", "Animaciones de karts y pilotos; ambiente reactivo a la música.", "Media", "6 y 7"],
         ["R13", "Pista sincronizada con los pulsos de la música.", "Alta", "7"],
         ["R14", "Ejecutables para Windows, Linux, macOS y web.", "Alta", "7"],
-        ["R15", "Publicación en una plataforma de juegos y versión móvil.", "Media", "8"],
+        ["R15", "Secciones de ritmo, doble salto, planeo y juez de ritmo con combo.", "Alta", "8"],
+        ["R16", "Historia completa de la Guía 2 (profecía, Encrucijada, final) dentro del juego.", "Media", "8"],
+        ["R17", "Juego web publicado en un enlace público.", "Alta", "8"],
+        ["R18", "Versión móvil y página en itch.io.", "Media", "9"],
     ], widths=[1.4, 10, 2.2, 2.4])
 
     h(doc, "3. Plan de iteraciones", 1)
-    para(doc, "Cada iteración dura dos semanas (la octava, tres), con una dedicación aproximada de 18 a 22 horas por semana. Para cada una se indica el objetivo, los requisitos o tareas, los recursos, el cronograma, los entregables, el presupuesto y los riesgos.")
+    para(doc, "Cada iteración dura dos semanas (la octava y la novena, tres), con una dedicación aproximada de 18 a 22 horas por semana. Para cada una se indica el objetivo, los requisitos o tareas, los recursos, el cronograma, los entregables, el presupuesto y los riesgos.")
     for it in ITERATIONS:
         h(doc, f"3.{it['n']} Iteración No. {it['n']}: {it['name']}", 2)
         para(doc, f"**Objetivo:** {it['goal']}")
         para(doc, "**Requisitos o tareas:**")
         bullets(doc, it["tasks"])
         para(doc, f"**Cronograma:** {it['dates']}; {it['hours']} horas de trabajo. Semana 1: planeación y desarrollo de las primeras tareas. Última semana: cierre de tareas, pruebas, revisión y retrospectiva.")
-        para(doc, "**Recursos:** computador de desarrollo, Unity 6 (licencia Personal), Visual Studio Code, Git y GitHub" + (", Blender y Hunyuan3D" if it["n"] in (2, 4, 7) else "") + (", Google Forms y Canva" if it["n"] == 5 else "") + (", navegador Chromium y Playwright para pruebas web" if it["n"] in (4, 6, 7) else "") + (", teléfono Android de pruebas y cuenta de itch.io" if it["n"] == 8 else "") + "; personal: la desarrolladora.")
+        para(doc, "**Recursos:** computador de desarrollo, Unity 6 (licencia Personal), Visual Studio Code, Git y GitHub" + (", Blender y Hunyuan3D" if it["n"] in (2, 4, 7) else "") + (", Google Forms y Canva" if it["n"] == 5 else "") + (", navegador Chromium y Playwright para pruebas web" if it["n"] in (4, 6, 7, 8) else "") + (", FFmpeg para el tráiler y GitHub Pages" if it["n"] == 8 else "") + (", teléfono Android de pruebas y cuenta de itch.io" if it["n"] == 9 else "") + "; personal: la desarrolladora.")
         para(doc, "**Entregables:** " + "; ".join(it["deliverables"]) + ".")
         labor, pc, services, extra, cont, total = budget(it)
         para(doc, f"**Presupuesto estimado:** {cop(total)} (detalle en la sección 6).")
@@ -235,7 +255,7 @@ def build():
     h(doc, "4. Cronograma general", 1)
     table(doc, ["Iteración", "Nombre", "Fechas", "Horas"],
           [[f"No. {it['n']}", it["name"], it["dates"], str(it["hours"])] for it in ITERATIONS]
-          + [["", "**Total**", "17 de agosto al 19 de diciembre de 2026", f"**{sum(i['hours'] for i in ITERATIONS)}**"]],
+          + [["", "**Total**", "17 de agosto de 2026 al 29 de enero de 2027", f"**{sum(i['hours'] for i in ITERATIONS)}**"]],
           widths=[2, 6.5, 5.8, 1.7])
 
     h(doc, "5. Recursos necesarios", 1)
@@ -262,7 +282,7 @@ def build():
     rows.append(["**Total**"] + [f"**{cop(v)}**" for v in totals])
     table(doc, ["Iteración", "Personal", "Equipo", "Servicios", "Otros", "Imprevistos (10 %)", "Total"], rows,
           widths=[2, 2.4, 2, 2.2, 2, 2.6, 2.8], size=9)
-    para(doc, "La iteración 8 incluye un rubro adicional para el dispositivo de pruebas Android y datos móviles. Si se publicara en Steam, habría que sumar la tarifa de publicación (100 USD); por eso se eligió itch.io, que es gratuita.")
+    para(doc, "La iteración 9 incluye un rubro adicional para el dispositivo de pruebas Android y datos móviles. Si se publicara en Steam, habría que sumar la tarifa de publicación (100 USD); por eso se eligieron GitHub Pages e itch.io, que son gratuitos.")
 
     h(doc, "7. Riesgos y mitigación", 1)
     para(doc, "Además de los riesgos de cada iteración (sección 3), estos son los riesgos generales del proyecto:")
@@ -275,7 +295,7 @@ def build():
     ], widths=[4.6, 2.7, 1.8, 6.9])
 
     h(doc, "8. Conclusiones", 1)
-    para(doc, "La planeación con SCRUM permitió construir NitroRhythm por incrementos jugables: cada iteración terminó con una build probada que sirvió de base para la siguiente. La pila del producto se ajustó con evidencia real, por ejemplo después de la prueba con usuarios de la iteración 5, y los riesgos identificados se convirtieron en prácticas concretas (pruebas automáticas, verificación de la build web en el navegador y control de versiones). La iteración 8 deja planteada la publicación del juego y su llegada a dispositivos móviles.")
+    para(doc, "La planeación con SCRUM permitió construir NitroRhythm por incrementos jugables: cada iteración terminó con una build probada que sirvió de base para la siguiente. La pila del producto se ajustó con evidencia real, por ejemplo después de la prueba con usuarios de la iteración 5, y los riesgos identificados se convirtieron en prácticas concretas (pruebas automáticas, verificación de la build web en el navegador y control de versiones). En la iteración 8 la pila cambió otra vez por la retroalimentación: el juego se sentía como una pista sin más, así que se priorizaron las secciones de ritmo y la historia, y el juego quedó publicado en un enlace público. La iteración 9 deja planteada su llegada a dispositivos móviles.")
 
     references(doc, [
         "Schwaber, K. y Sutherland, J. (2020). *La Guía Scrum*. https://scrumguides.org/",

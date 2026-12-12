@@ -18,6 +18,12 @@ classDiagram
     +bool ControlLocked
     +ApplyCharacterStats(speed, grip, power)
     +ApplySpeedBoost(multiplier, duration)
+      -int airJumps = 1
+    -float glideGravityScale = 0.22
+    +MoveMode Mode
+    +bool IsGliding
+    +BeginHop(target, seconds)
+    +BeginFlight(seconds, speed, ceiling)
   }
   class KartHealthSpeed {
     -float maxHealth = 100
@@ -31,6 +37,7 @@ classDiagram
     -int beatsPerShot = 2
     -float damage = 15
     +AttackKind Direct, Burst, Mine, Barrier
+      +static bool Silenced
   }
   class BotKartAI {
     -float obstacleLookAhead = 8
