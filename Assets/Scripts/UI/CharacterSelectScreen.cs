@@ -85,12 +85,20 @@ namespace NitroRhythm.UI
             float canvasWidth = ((RectTransform)_canvas.transform).rect.width;   // in canvas units, whatever the window size
             float cardFraction = CardWidthUnits / Mathf.Max(1f, canvasWidth);
             float cardWorld = cardFraction * worldPerScreen;
-            float scale = Mathf.Clamp(cardWorld * 0.78f / 4.2f, 0.4f, 1.3f);
+            float scale = Mathf.Clamp(cardWorld * 0.44f / 4.2f, 0.4f, 1.5f);
+
+            // Stand the karts in the free band between the subtitle and the cards (their base at ~60% of the
+            // screen height), not behind the cards where only their tops showed.
+            float BaseY(float viewportX)
+            {
+                Ray ray = camera.ViewportPointToRay(new Vector3(viewportX, 0.555f, 0f));
+                return stage.Raycast(ray, out float enter) ? ray.GetPoint(enter).y : 0f;
+            }
 
             for (int i = 0; i < _displays.Count && i < CardAnchors.Length; i++)
             {
                 Vector3 p = _displays[i].transform.position;
-                _displays[i].transform.position = new Vector3(WorldX(CardAnchors[i]), p.y, p.z);
+                _displays[i].transform.position = new Vector3(WorldX(CardAnchors[i]), BaseY(CardAnchors[i]), p.z);
                 _displays[i].LayoutScale = scale;
             }
         }
@@ -215,7 +223,7 @@ namespace NitroRhythm.UI
             {
                 GameMode mode = (GameMode)i;
                 Button button = UIFactory.CreateButton(_canvas.transform, ModeLabels[i],
-                    new Vector2(-690f + i * 460f, -385f), new Vector2(440f, 64f), UIFactory.NeonGold,
+                    new Vector2(-630f + i * 420f, -385f), new Vector2(400f, 64f), UIFactory.NeonGold,
                     () => { _mode = mode; Refresh(); }, ModeIcons[i]);
                 _modeButtons[mode] = button.GetComponent<Image>();
             }
@@ -223,16 +231,16 @@ namespace NitroRhythm.UI
             UIFactory.CreateButton(_canvas.transform, "INICIAR CARRERA", new Vector2(0f, -475f), new Vector2(460f, 80f), UIFactory.NeonCyan, Play, UIIcons.Rocket);
 
             // Player's own song: the whole campaign is built from it.
-            UIFactory.CreateButton(_canvas.transform, "TU CANCIÓN", new Vector2(-418f, -475f), new Vector2(320f, 64f), UIFactory.NeonPink,
+            UIFactory.CreateButton(_canvas.transform, "TU CANCIÓN", new Vector2(-400f, -475f), new Vector2(300f, 64f), UIFactory.NeonPink,
                 () => _songPanel.Show(), UIIcons.Library);
             _songLabel = UIFactory.CreateText(_canvas.transform, "SongLabel", "", 24f, UIFactory.TextSoft, TextAlignmentOptions.Left);
-            _songLabel.rectTransform.anchoredPosition = new Vector2(430f, -475f);
-            _songLabel.rectTransform.sizeDelta = new Vector2(360f, 70f);
+            _songLabel.rectTransform.anchoredPosition = new Vector2(410f, -475f);
+            _songLabel.rectTransform.sizeDelta = new Vector2(280f, 70f);
             _songLabel.enableWordWrapping = true;
             _songLabel.overflowMode = TextOverflowModes.Ellipsis;
-            UIFactory.CreateButton(_canvas.transform, "CONTROLES", new Vector2(760f, -475f), new Vector2(300f, 64f), UIFactory.NeonGold,
+            UIFactory.CreateButton(_canvas.transform, "CONTROLES", new Vector2(700f, -475f), new Vector2(260f, 64f), UIFactory.NeonGold,
                 () => ControlsOverlay.Show(_mode, false, null, "ESPACIO PARA CERRAR"), UIIcons.Gamepad);
-            UIFactory.CreateButton(_canvas.transform, "MENÚ", new Vector2(-760f, -475f), new Vector2(260f, 64f), UIFactory.NeonBlue, () => SceneFlow.LoadMainMenu(), UIIcons.Home);
+            UIFactory.CreateButton(_canvas.transform, "MENÚ", new Vector2(-700f, -475f), new Vector2(240f, 64f), UIFactory.NeonBlue, () => SceneFlow.LoadMainMenu(), UIIcons.Home);
 
             _songPanel = SongPickerPanel.Create(_canvas.transform);
             _songPanel.SongChanged += RefreshSongLabel;

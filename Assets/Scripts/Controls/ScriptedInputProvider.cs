@@ -8,6 +8,7 @@ namespace NitroRhythm.Controls
     {
         public float Throttle { get; set; }
         public float Steer { get; set; }
+        public bool JumpHeld { get; set; }
 
         private bool _jumpLatch;
         private bool _fireLatch;

@@ -185,7 +185,19 @@ namespace NitroRhythm.Player
         /// <summary>Presentation mode (F6): the villain's hits do nothing.</summary>
         public static bool Invulnerable { get; set; }
 
-        public void ApplyVillainHit(float damage)
+        /// <summary>
+        /// A track trap (spikes, sound walls, drum waves, echoes): less damage and a short stumble instead of
+        /// the villain's long slowdown, so missing the beat costs time without ruining the run.
+        /// </summary>
+        public void ApplyHazardHit(float damage)
+        {
+            ApplyVillainHit(damage, 1.1f, 0.72f);
+            NitroRhythm.Core.RhythmJudge.Break(_kart);
+        }
+
+        public void ApplyVillainHit(float damage) => ApplyVillainHit(damage, _slowDuration, _slowFactor);
+
+        private void ApplyVillainHit(float damage, float slowSeconds, float slowFactor)
         {
             if (IsDown || Invulnerable) return;   // already K.O., or demo invulnerability
             float amount = damage <= 0f ? _hitDamage : damage;
@@ -193,9 +205,9 @@ namespace NitroRhythm.Player
 
             if (_kart != null)
             {
-                _kart.SpeedMultiplier = _slowFactor;
+                _kart.SpeedMultiplier = Mathf.Min(_kart.SpeedMultiplier, slowFactor);
             }
-            _slowTimer = _slowDuration;
+            _slowTimer = Mathf.Max(_slowTimer, slowSeconds);
 
             _flashTimer = _flashDuration;
             _screenFlashAlpha = 0.7f;

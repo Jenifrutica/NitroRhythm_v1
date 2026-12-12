@@ -169,6 +169,7 @@ namespace NitroRhythm.Core
                 PlayerKartController.InputScheme.PlayerOne);
             Player1.AddComponent<KartHealthSpeed>().SetFlashRect(_p1Rect);
             Player1.AddComponent<EngineSound>();
+            Player1.AddComponent<NitroRhythm.World.PathRecorder>();
 
             if (mode != GameMode.SinglePlayer)
             {
@@ -181,6 +182,7 @@ namespace NitroRhythm.Core
 
                 if (isBot) Player2.AddComponent<BotKartAI>();
                 Player2.AddComponent<KartHealthSpeed>().SetFlashRect(_p2Rect);
+                Player2.AddComponent<NitroRhythm.World.PathRecorder>();
             }
 
             if (mode == GameMode.ThreePlayerShowdown)
@@ -330,6 +332,7 @@ namespace NitroRhythm.Core
             cutscene.AddComponent<CutsceneController>();
             cutscene.AddComponent<DialogueSystem>();
 
+            systems.AddComponent<RhythmDirector>();   // PERFECTO/BIEN feedback, story chatter, final boss
             systems.AddComponent<DemoHotkeys>();   // F5 next domain, F6 invulnerable (live presentations)
 
             GameObject hud = new GameObject("GameplayHud");

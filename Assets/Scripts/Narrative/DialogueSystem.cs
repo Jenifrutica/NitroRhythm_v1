@@ -59,38 +59,45 @@ namespace NitroRhythm.Narrative
             UIFactory.CreatePanel(_canvas.transform, "Dim", new Color(0f, 0f, 0f, 0.55f),
                 Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
 
-            // Card.
-            UnityEngine.UI.Image card = UIFactory.CreateCard(_canvas.transform, "Card", new Color(0.08f, 0.09f, 0.16f, 0.97f),
-                new Vector2(900f, 460f), Vector2.zero);
+            // Card: portrait column on the left, text column on the right, hint along the bottom.
+            UnityEngine.UI.Image card = UIFactory.CreateCard(_canvas.transform, "Card", new Color(0.05f, 0.05f, 0.11f, 0.96f),
+                new Vector2(1040f, 440f), new Vector2(0f, -40f));
+            Transform c = card.transform;
 
-            // Portrait strip (villain / hero colour).
-            _portrait = UIFactory.CreatePanel(card.transform, "Portrait", new Color(1f, 0.15f, 0.1f, 0.9f),
-                new Vector2(0f, 1f), new Vector2(0f, 1f), Vector2.zero, Vector2.zero);
+            _portrait = UIFactory.CreatePanel(c, "Portrait", new Color(1f, 0.15f, 0.1f, 0.9f),
+                new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), Vector2.zero, Vector2.zero);
             RectTransform portraitRect = _portrait.rectTransform;
+            portraitRect.pivot = new Vector2(0f, 0.5f);
             portraitRect.sizeDelta = new Vector2(240f, 320f);
-            portraitRect.anchoredPosition = new Vector2(160f, -210f);
+            portraitRect.anchoredPosition = new Vector2(44f, 22f);
             _portrait.preserveAspect = true;
 
-            // Name plate under the portrait.
-            _speaker = UIFactory.CreateText(_portrait.transform, "Speaker", "VOX NULL", 34f, Color.white);
-            RectTransform speakerRect = _speaker.rectTransform;
-            speakerRect.sizeDelta = new Vector2(280f, 50f);
-            speakerRect.anchoredPosition = new Vector2(0f, -190f);
+            _speaker = UIFactory.CreateLabel(c, "Speaker", "VOX NULL", 30f, Color.white, TMPro.TextAlignmentOptions.Center);
+            TopLeft(_speaker.rectTransform, new Vector2(44f, -398f), new Vector2(240f, 40f));
 
-            _title = UIFactory.CreateText(card.transform, "Title", "", 30f, UIFactory.NeonGold);
-            RectTransform titleRect = _title.rectTransform;
-            titleRect.sizeDelta = new Vector2(540f, 50f);
-            titleRect.anchoredPosition = new Vector2(140f, -50f);
+            _title = UIFactory.CreateLabel(c, "Title", "", 34f, UIFactory.NeonGold, TMPro.TextAlignmentOptions.Left);
+            _title.characterSpacing = 4f;
+            TopLeft(_title.rectTransform, new Vector2(330f, -48f), new Vector2(660f, 48f));
 
-            _body = UIFactory.CreateText(card.transform, "Body", "", 26f, Color.white);
-            RectTransform bodyRect = _body.rectTransform;
-            bodyRect.sizeDelta = new Vector2(540f, 240f);
-            bodyRect.anchoredPosition = new Vector2(140f, -210f);
+            UnityEngine.UI.Image rule = UIFactory.CreatePanel(c, "Rule", UIFactory.NeonGold, new Vector2(0f, 1f), new Vector2(0f, 1f), Vector2.zero, Vector2.zero);
+            rule.sprite = UIFactory.BarSprite;
+            rule.type = UnityEngine.UI.Image.Type.Sliced;
+            TopLeft(rule.rectTransform, new Vector2(330f, -104f), new Vector2(180f, 6f));
 
-            _hint = UIFactory.CreateText(card.transform, "Hint", "[ clic / Espacio para continuar ]", 18f, new Color(0.7f, 0.7f, 0.8f));
-            RectTransform hintRect = _hint.rectTransform;
-            hintRect.sizeDelta = new Vector2(860f, 30f);
-            hintRect.anchoredPosition = new Vector2(0f, -200f);
+            _body = UIFactory.CreateText(c, "Body", "", 34f, Color.white, TMPro.TextAlignmentOptions.TopLeft);
+            _body.enableWordWrapping = true;
+            TopLeft(_body.rectTransform, new Vector2(330f, -136f), new Vector2(660f, 210f));
+
+            _hint = UIFactory.CreateLabel(c, "Hint", "ESPACIO / CLIC PARA CONTINUAR", 20f, new Color(0.7f, 0.72f, 0.85f), TMPro.TextAlignmentOptions.Right);
+            TopLeft(_hint.rectTransform, new Vector2(330f, -388f), new Vector2(660f, 30f));
+        }
+
+        private static void TopLeft(RectTransform rect, Vector2 position, Vector2 size)
+        {
+            rect.anchorMin = rect.anchorMax = new Vector2(0f, 1f);
+            rect.pivot = new Vector2(0f, 1f);
+            rect.anchoredPosition = position;
+            rect.sizeDelta = size;
         }
 
         public void Play(CutsceneDefinition definition, Action onComplete)

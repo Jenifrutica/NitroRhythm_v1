@@ -18,10 +18,9 @@
   de 1–3 jugadores. Evidencia SENA **GA5-220501087**.
 - **Estado:** jugable, 4 escenas, 7 dominios, build WebGL/Linux, **canciones locales del
   jugador**, pista al compás, pilotos con huesos y animaciones, transición 2D y ejecutables
-  Linux/Windows/macOS/Web (ronda 6), historia animada, logo, créditos y atajos de demo (ronda 7), cuenta regresiva, efectos del kart, tráiler y portada (ronda 8). Pruebas: 86 PlayMode (69 OK, 17 omitidas) + 4 EditMode OK, 0 fallos (2026-12-12).
+  Linux/Windows/macOS/Web (ronda 6), historia animada, logo, créditos y atajos de demo (ronda 7), cuenta regresiva, efectos del kart, tráiler y portada (ronda 8), secciones de ritmo por dominio (baldosas estilo Tiles Hop, vuelo, pinchos/muros/tambores al compás), doble salto, planeo, juez ¡PERFECTO!/combo, Encrucijada y jefe final (ronda 9, v1.8). Pruebas: ver §6.
 - **Repo:** https://github.com/Jenifrutica/NitroRhythm_v1 (público) · `main` limpio.
 - **Release:** https://github.com/Jenifrutica/NitroRhythm_v1/releases/tag/v1.7 (Web, Windows, Linux, macOS)
-- **No hay nada pendiente de commit.** `git status` vacío.
 
 ### Primeros 10 minutos (haz esto)
 
@@ -113,6 +112,11 @@ Assets/Tests/    10 archivos de prueba (PlayMode + EditMode)
 | `UI/BootSplash.cs` / `UI/CreditsPanel.cs` | Logo de inicio (una vez por sesión) y créditos del menú. |
 | `Core/DemoHotkeys.cs` | Atajos de presentación: F5 termina el dominio, F6 invulnerable. |
 | `UI/LevelTransition.cs` | Animación 2D “¡DOMINIO SUPERADO!” + mapa de dominios entre niveles. |
+| `World/RhythmFeatures.cs` | **Secciones de ritmo** (ronda 9): `HopTile`/`HopStart` (baldosas estilo Tiles Hop, un salto por pulso), `LaunchPad`/`FlightRing` (vuelo), `BeatSpikes`, `BeatGate` (muro con carril abierto por pulso), `DrumWave`, `CollapsePlatform`, `Dissonance`, `EchoGhost`+`PathRecorder` (Echoris), `RhythmHazard`. |
+| `Core/LevelManagerRhythm.cs` | Parte de `LevelManager` que construye esas secciones desde `TrackSegment.feature`; `FeatureZones` (tramos sin suelo: el villano IA flota). |
+| `Audio/ProceduralTrackBuilder.cs` → `PlaceRhythmSections`/`Palette` | Coloca las secciones por dominio (Guía 2) manteniendo la rejilla de pulsos; tramos largos = baldosas/vuelo con un carril y altura por pulso. |
+| `Audio/BeatClock.cs` / `Core/RhythmJudge.cs` | Reloj de pulso (música o `Time.time`) y juez ¡PERFECTO!/BIEN/FUERA (ventanas 0,14/0,28 de pulso), combo, multiplicador x4, turbo en perfectos. |
+| `Core/RhythmDirector.cs` | En carrera: avisos de ritmo por jugador, diálogos de historia por dominio (`DomainLines`), ecos de Echoris y barra de disonancia de Vox Null en Void Crescendo (`VillainBoss.Silenced`). |
 
 ---
 
@@ -185,8 +189,8 @@ Carga: `Resources.Load<TextAsset>("NitroRhythm/prototype_data")` → `PrototypeD
 
 ## 6. Pruebas y verificación
 
-- **Última ejecución completa (2026-12-12, ronda 8)**: PlayMode 86 casos → **69 OK, 0 fallos,
-  17 omitidos** (generadores de capturas, tráiler y portada: solo corren con `NITRO_SHOT_DIR`,
+- **Última ejecución completa (2026-12-12, ronda 9)**: PlayMode 93 casos → **75 OK, 0 fallos,
+  18 omitidos** (generadores de capturas, tráiler y portada: solo corren con `NITRO_SHOT_DIR`,
   `NITRO_TRAILER_DIR` o `NITRO_KEYART_DIR` y con gráficos, es decir sin `-nographics`);
   **EditMode** 4 OK. Detalle: `Docs/Evidencias/RESULTADO_PRUEBAS.md`.
 - La batería completa tarda ~2 min. Las pruebas que cargan `02_Gameplay` con
@@ -194,6 +198,8 @@ Carga: `Resources.Load<TextAsset>("NitroRhythm/prototype_data")` → `PrototypeD
   el juego y un `WaitForSeconds` esperaría para siempre (el proceso no se cuelga: espera).
 - Lanzar con `timeout` y, si vence, matar el `Editor/Unity -batchmode` por PID (el
   `timeout` solo cierra el envoltorio de flatpak y el editor huérfano bloquea el proyecto).
+- El flatpak de Unity no ve `/tmp/claude-*`: usar rutas dentro del proyecto (`Logs/`) para `-testResults` y `NITRO_SHOT_DIR`.
+- Otras pruebas dejan pistas en x≈0: una prueba que genere su propia pista debe borrar antes las raíces `ProceduralTrack` (ver `Round9Tests`).
 - Archivos: `Assets/Tests/PlayMode/*`, `Assets/Tests/EditMode/SceneSetupTests.cs`.
 - **Tráiler**: `NITRO_TRAILER_DIR=<dir>` + filtro `NitroRhythm.Tests.TrailerRecorder` graba ~3.100
   fotogramas 1080p a 30 fps (paso fijo `Time.captureDeltaTime`, ~8 min) y exporta la música en WAV;
@@ -310,5 +316,5 @@ Ver `Docs/PENDING.md` para el detalle. Resumen:
 ## 11. Enlaces
 
 - Repo: https://github.com/Jenifrutica/NitroRhythm_v1
-- Release v1.6: https://github.com/Jenifrutica/NitroRhythm_v1/releases/tag/v1.7
+- Último Release publicado: https://github.com/Jenifrutica/NitroRhythm_v1/releases/tag/v1.7 (v1.8 = ronda 9, local)
 - Release v1.0 (referencia “antes”): https://github.com/Jenifrutica/NitroRhythm_v1/releases/tag/v1.0-prototype

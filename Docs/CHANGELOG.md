@@ -2,6 +2,35 @@
 
 Historial de rondas de desarrollo. Fechas del entorno de trabajo.
 
+## Ronda 9 — Carrera al ritmo: baldosas, vuelo, trampas al compás y más historia (2026-12-12)
+
+- **Secciones de ritmo en cada dominio** (`RhythmFeatures`, colocadas por `ProceduralTrackBuilder`
+  sobre la rejilla de pulsos con la paleta de cada mundo según la Guía 2):
+  - **Baldosas flotantes** estilo Tiles Hop: el kart rebota de una a otra en cada pulso y el jugador
+    se mueve de carril para caer en la siguiente; la melodía decide el zigzag. Variantes: tambores
+    (Percusalia), baldosas que se desmoronan (Bassline Abyss, Treble Spire, Void Crescendo) y camino
+    de cristal oculto que aparece al ritmo (Arpeggion).
+  - **Vuelo** (Treble Spire, Noctua Chord, Void Crescendo): trampolín y anillos en cada pulso.
+  - **Pinchos al compás** que avisan un pulso antes, **muros de sonido** con un carril abierto por
+    pulso, **tambores vivientes** que lanzan ondas para saltar, **plataformas que se desploman**,
+    **disonancias** que cambian de carril con swing y **ecos** de los saltos fuera de ritmo (Echoris).
+- **Doble salto** y **planear** (mantener salto); en vuelo, W/S o mantener salto para subir.
+- **Juez de ritmo** (`RhythmJudge`, `BeatClock`): ¡PERFECTO! / BIEN / FUERA DE RITMO con combo y
+  multiplicador (hasta x4), turbo corto en cada perfecto, puntos en el marcador.
+- **Jefe final**: en Void Crescendo los perfectos bajan la disonancia de Vox Null; al llegar a cero
+  suena el **Acorde Eterno** y Vox Null deja de atacar.
+- **Más historia**: panel del Conservatorio con la profecía, **Encrucijada** antes del último dominio
+  (Vox Null ofrece rendirse: CONTINUAR / RENDIRSE), diálogos en carrera de Lyra, Karel y Vox que
+  explican la mecánica de cada mundo, tarjetas de dominio con "qué hacer aquí" y diálogos de cambio
+  de nivel reescritos (con tildes y en el orden correcto de la historia).
+- **Interfaz**: karts visibles en la selección, retratos y vistas sin estirar (texturas NPOT),
+  tarjeta de dominio con márgenes, diálogo de cambio de nivel reorganizado (retrato, título, texto
+  y ayuda sin superponerse), guía de controles con doble salto y planear.
+- El bot P2 conduce hacia el centro (antes se desviaba), sigue las baldosas y los anillos y salta
+  las trampas armadas. Vox Null flota sobre los tramos sin suelo.
+- Pruebas: `Round9Tests` (juez, secciones por dominio, doble salto, planeo, recorrido de baldosas,
+  pinchos) y generador de capturas `CaptureRound9`. Versión v1.8.
+
 ## Ronda 8 — Pulido final, tráiler y portada (2026-12-12)
 
 - **Cuenta regresiva** al empezar cada dominio (`RaceCountdown`): 3, 2, 1, ¡YA! al tempo de la

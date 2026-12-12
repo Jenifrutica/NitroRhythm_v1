@@ -16,7 +16,7 @@ namespace NitroRhythm.UI
     /// </summary>
     public class StoryScreen : MonoBehaviour
     {
-        public enum Story { Intro, Ending }
+        public enum Story { Intro, Ending, Crossroads }
 
         private class Panel
         {
@@ -28,7 +28,10 @@ namespace NitroRhythm.UI
             public string[] PortraitsRight = new string[0];
             public Color Accent = UIFactory.NeonCyan;
             public bool FadeVillain;           // ending: the villain portrait fades away
+            public bool Choice;                // crossroads: CONTINUAR / RENDIRSE buttons
         }
+
+        private int _choice;                   // 1 = continue, 2 = give up
 
         /// <summary>The story on screen (one at a time); a finishing story must not clear a newer one.</summary>
         private static StoryScreen _active;
@@ -45,7 +48,7 @@ namespace NitroRhythm.UI
             DontDestroyOnLoad(go);
             StoryScreen screen = go.AddComponent<StoryScreen>();
             screen._onDone = onDone;
-            screen.StartCoroutine(screen.Run(story == Story.Intro ? IntroPanels() : EndingPanels()));
+            screen.StartCoroutine(screen.Run(story == Story.Intro ? IntroPanels() : (story == Story.Ending ? EndingPanels() : CrossroadsPanels())));
         }
 
         private static List<Panel> IntroPanels()
@@ -59,11 +62,33 @@ namespace NitroRhythm.UI
                 new Panel { Background = "void_crescendo", Title = "VOX NULL", Accent = UIFactory.NeonRed, PortraitsRight = new[] { "vox" },
                     Text = "Hasta que Vox Null, la anti-armonía, empezó a absorber la música de cada dominio.",
                     Quote = "«" + taunt + "»" },
+                new Panel { Background = "percusalia", Title = "EL CONSERVATORIO", Accent = UIFactory.NeonGold,
+                    Text = "Entre las ruinas grises del Conservatorio Armónico, un panel antiguo despierta y proyecta un mensaje profético.",
+                    Quote = "«Cuando el silencio devore los siete dominios, dos pilotos encenderán los circuitos antiguos al ritmo del primer latido.»" },
                 new Panel { Background = "echoris", Title = "LOS HÉROES", Accent = UIFactory.NeonCyan, PortraitsLeft = new[] { "lyra", "karel" },
-                    Text = "En el Conservatorio Armónico, Lyra Pulse y Karel Volt despiertan sus karts." },
+                    Text = "Lyra Pulse, luz y melodía, y Karel Volt, sombra y precisión, despiertan sus karts: solo juntos pueden seguir el pulso." },
                 new Panel { Background = "*", Title = "LA PERSECUCIÓN", Accent = UIFactory.NeonPink,
-                    Text = "Persigan a Vox Null a través de los siete dominios. La música dibuja el camino: salten al ritmo." },
+                    Text = "Persigan a Vox Null a través de los siete dominios. La música dibuja el camino: cada salto, cada baldosa y cada anillo cae en un pulso." },
             };
+        }
+
+        /// <summary>Before the final domain (Guía 2, "Encrucijada"): Vox Null offers to end it all in silence.</summary>
+        private static List<Panel> CrossroadsPanels()
+        {
+            return new List<Panel>
+            {
+                new Panel { Background = "noctua_chord", Title = "LA ENCRUCIJADA", Accent = UIFactory.NeonRed, PortraitsRight = new[] { "vox" },
+                    Text = "Seis dominios vuelven a sonar. Ante el vacío final, Vox Null se materializa y les ofrece una salida.",
+                    Quote = "«Ríndanse. El silencio será eterno... y sin dolor.»" },
+                new Panel { Background = "void_crescendo", Title = "¿QUÉ HARÁN?", Accent = UIFactory.NeonGold, PortraitsLeft = new[] { "lyra", "karel" }, Choice = true,
+                    Text = "Rendirse apagaría la última nota de Harmonya. Continuar significa entrar al vacío donde solo late el corazón." },
+            };
+        }
+
+        private static Panel SurrenderReply()
+        {
+            return new Panel { Background = "void_crescendo", Title = "¡NO!", Accent = UIFactory.NeonCyan, PortraitsLeft = new[] { "lyra" },
+                Text = "Lyra aprieta el volante: «La música no se rinde. Mientras haya un latido, hay ritmo.»" };
         }
 
         private static List<Panel> EndingPanels()
@@ -113,7 +138,13 @@ namespace NitroRhythm.UI
                 for (int i = 0; i < dots.Count; i++) dots[i].color = i == p ? panels[p].Accent : new Color(1f, 1f, 1f, i < p ? 0.6f : 0.25f);
                 top.SetAsLastSibling(); bottom.SetAsLastSibling(); hint.transform.SetAsLastSibling();
                 foreach (Image d in dots) d.transform.SetAsLastSibling();
-                yield return ShowPanel(panels[p], p == panels.Count - 1);
+                yield return ShowPanel(panels[p], p == panels.Count - 1 && !panels[p].Choice);
+                if (panels[p].Choice && _choice == 2 && !_skip)
+                {
+                    // Giving up is not an option for the heroes: they answer, and the choice comes back.
+                    yield return ShowPanel(SurrenderReply(), false);
+                    p--;
+                }
             }
 
             yield return Animate(0.45f, k => rootGroup.alpha = 1f - k, ignoreSkip: true);
@@ -165,10 +196,10 @@ namespace NitroRhythm.UI
             List<(RectTransform rect, float fromX, float toX)> portraits = new List<(RectTransform, float, float)>();
             Image villain = null;
             for (int i = 0; i < panel.PortraitsLeft.Length; i++)
-                portraits.Add(Portrait(layerRect, panel.PortraitsLeft[i], -720f + i * 330f, -1400f, out _));
+                portraits.Add(Portrait(layerRect, panel.PortraitsLeft[i], -650f + i * 320f, -1400f, out _));
             for (int i = 0; i < panel.PortraitsRight.Length; i++)
             {
-                portraits.Add(Portrait(layerRect, panel.PortraitsRight[i], 640f - i * 330f, 1400f, out Image img));
+                portraits.Add(Portrait(layerRect, panel.PortraitsRight[i], 620f - i * 320f, 1400f, out Image img));
                 villain = img;
             }
 
@@ -210,6 +241,8 @@ namespace NitroRhythm.UI
             int total = panel.Text.Length;
             float typed = 0f;
             float hold = 0f;
+            _choice = 0;
+            GameObject choiceButtons = null;
             const float CharsPerSecond = 42f;
             const float HoldSeconds = 2.4f;
             while (!_skip)
@@ -236,7 +269,14 @@ namespace NitroRhythm.UI
                 {
                     if (quote != null) quote.alpha = Mathf.Min(1f, quote.alpha + dt * 2f);
                     hold += dt;
-                    if (_next || hold > HoldSeconds + (quote != null ? 1.2f : 0f)) break;
+                    if (panel.Choice)
+                    {
+                        if (choiceButtons == null) choiceButtons = BuildChoice(layerRect, textX);
+                        if (_choice != 0) break;
+                        if (_skip) { _choice = 1; break; }
+                        _next = false;
+                    }
+                    else if (_next || hold > HoldSeconds + (quote != null ? 1.2f : 0f)) break;
                 }
                 yield return null;
             }
@@ -253,6 +293,15 @@ namespace NitroRhythm.UI
             }
             if (last || _skip) yield return Animate(0.2f, k => group.alpha = 1f - k, ignoreSkip: true);
             Destroy(layer);
+        }
+
+        private GameObject BuildChoice(RectTransform parent, float x)
+        {
+            GameObject row = new GameObject("Choice", typeof(RectTransform));
+            row.transform.SetParent(parent, false);
+            UIFactory.CreateButton(row.transform, "CONTINUAR", new Vector2(x - 210f, -230f), new Vector2(380f, 76f), UIFactory.NeonGold, () => _choice = 1, UIIcons.Rocket);
+            UIFactory.CreateButton(row.transform, "RENDIRSE", new Vector2(x + 210f, -230f), new Vector2(380f, 76f), UIFactory.NeonRed, () => _choice = 2, UIIcons.Close);
+            return row;
         }
 
         private static void Drift(List<RectTransform> backgrounds, float t, bool strip)

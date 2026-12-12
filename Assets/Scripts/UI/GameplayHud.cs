@@ -45,6 +45,16 @@ namespace NitroRhythm.UI
         private const float ImpactToastDuration = 1f;
         private const float ProgressWidth = 980f;
 
+        private void OnEnable() { NitroRhythm.Core.RhythmJudge.Judged += OnRhythmJudged; }
+        private void OnDisable() { NitroRhythm.Core.RhythmJudge.Judged -= OnRhythmJudged; }
+
+        private void OnRhythmJudged(NitroRhythm.Player.PlayerKartController kart, NitroRhythm.Core.RhythmGrade grade, int combo, int points)
+        {
+            if (kart == null || kart.Scheme == NitroRhythm.Player.PlayerKartController.InputScheme.Bot) return;
+            _score += points;
+            if (points > 0) _pulse = 1f;
+        }
+
         private void Start()
         {
             GameSession carried = GameSession.Instance;

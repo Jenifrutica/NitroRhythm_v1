@@ -715,6 +715,107 @@ namespace NitroRhythm.Tests
         }
 
 
+        /// <summary>Round 9 evidence: fixed UI screens, new story panels and every domain's rhythm sections.</summary>
+        [UnityTest]
+        [Timeout(900000)]
+        public IEnumerator CaptureRound9()
+        {
+            string dir = System.Environment.GetEnvironmentVariable("NITRO_SHOT_DIR");
+            if (string.IsNullOrEmpty(dir) || SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null)
+            {
+                Assert.Ignore("NITRO_SHOT_DIR no definido: captura de evidencias omitida.");
+            }
+            Directory.CreateDirectory(dir);
+            Screen.SetResolution(1280, 720, false);
+            Time.timeScale = 1f;
+
+            GameSession session = GameSession.EnsureExists();
+            session.Mode = GameMode.SinglePlayerAndBot;
+            SceneManager.LoadScene(SceneFlow.CharacterSelect);
+            yield return new WaitForSecondsRealtime(2f);
+            yield return Shot(dir, "r9_seleccion.png");
+
+            StoryScreen.Play(StoryScreen.Story.Intro, () => { });
+            float[] at = { 7f, 14f };
+            float elapsed = 0f;
+            for (int i = 0; i < at.Length; i++)
+            {
+                yield return new WaitForSecondsRealtime(at[i] - elapsed);
+                elapsed = at[i];
+                yield return Shot(dir, $"r9_historia_{i + 1}.png");
+            }
+            float guard = 0f;
+            while (StoryScreen.IsPlaying && guard < 40f) { yield return null; guard += Time.unscaledDeltaTime; }
+
+            bool done = false;
+            StoryScreen.Play(StoryScreen.Story.Crossroads, () => done = true);
+            yield return new WaitForSecondsRealtime(4f);
+            yield return Shot(dir, "r9_encrucijada_1.png");
+            yield return new WaitForSecondsRealtime(8f);
+            yield return Shot(dir, "r9_encrucijada_eleccion.png");
+            Object.FindFirstObjectByType<StoryScreen>().SendMessage("Update");
+            foreach (UnityEngine.UI.Button b in Object.FindObjectsByType<UnityEngine.UI.Button>(FindObjectsSortMode.None))
+                if (b.name.ToUpperInvariant().Contains("CONTINUAR")) b.onClick.Invoke();
+            guard = 0f;
+            while (!done && guard < 10f) { yield return null; guard += Time.unscaledDeltaTime; }
+
+            string[] features = { "HopTile0", "SoundWall", "BeatSpikes", "LivingDrum", "FlightRing0", "Dissonance" };
+            for (int level = 1; level <= 7; level++)
+            {
+                session.Mode = GameMode.SinglePlayer;
+                session.P1CharacterId = level % 2 == 0 ? "karel" : "lyra";
+                session.BeginRun();
+                session.ControlsGuideShown = true;
+                session.CurrentLevelIndex = level;
+                SceneManager.LoadScene(SceneFlow.Gameplay);
+                yield return new WaitForSecondsRealtime(0.5f);
+                if (level == 2 || level == 5) yield return Shot(dir, $"r9_tarjeta_{level}.png");
+                guard = 0f;
+                while (Time.timeScale == 0f && guard < 15f) { yield return null; guard += Time.unscaledDeltaTime; }
+                yield return new WaitForSeconds(4.5f);
+                if (level == 1 || level == 7) yield return Shot(dir, $"r9_carrera_{level}.png");
+
+                // Rhythm feedback popup + race chatter in the real HUD.
+                PlayerKartController p1 = TestSceneBootstrapper.Instance.Player1.GetComponent<PlayerKartController>();
+                if (level == 1)
+                {
+                    for (int i = 0; i < 5; i++) RhythmJudge.Report(p1, RhythmGrade.Perfect);
+                    yield return new WaitForSecondsRealtime(0.15f);
+                    yield return Shot(dir, "r9_perfecto_combo.png");
+                }
+
+                // Overview of the first section of each kind in this domain.
+                Camera cam = new GameObject("FeatureCam").AddComponent<Camera>();
+                cam.clearFlags = CameraClearFlags.Skybox;
+                cam.fieldOfView = 55f;
+                foreach (string name in features)
+                {
+                    GameObject target = null;
+                    float best = float.MaxValue;
+                    foreach (Transform t in Object.FindObjectsByType<Transform>(FindObjectsSortMode.None))
+                    {
+                        if (t.name != name) continue;
+                        if (t.position.x < best) { best = t.position.x; target = t.gameObject; }
+                    }
+                    if (target == null) continue;
+                    Vector3 p = target.transform.position;
+                    bool run = name == "HopTile0" || name == "FlightRing0";
+                    cam.transform.position = p + new Vector3(run ? -16f : -14f, run ? 9f : 6f, run ? 10f : 9f);
+                    cam.transform.LookAt(p + new Vector3(run ? 22f : 2f, run ? 0f : 1f, 0f));
+                    yield return null;
+                    RenderCamera(cam, Path.Combine(dir, $"r9_d{level}_{name.ToLowerInvariant().TrimEnd('0')}.png"), 960, 540);
+                }
+                Object.Destroy(cam.gameObject);
+            }
+
+            // The level-change dialogue (Vox's taunt card).
+            NitroRhythm.Narrative.DialogueSystem.Instance.Play(NitroRhythm.Data.PrototypeData.Instance.GetCutscene("outro_echoris"), () => { });
+            yield return new WaitForSecondsRealtime(2.5f);
+            yield return Shot(dir, "r9_dialogo_vox.png");
+            Time.timeScale = 1f;
+        }
+
+
         /// <summary>
         /// Key art for the cover/poster: both heroes side by side, low front camera, the villain behind.
         /// Writes keyart_wide.jpg (3840x2160) and keyart_tall.jpg (2160x3840) to NITRO_KEYART_DIR.

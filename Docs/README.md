@@ -10,7 +10,7 @@
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | Arquitectura técnica detallada (scripts, flujo, datos, UI, mundo, pruebas). |
 | [`RUNBOOK.md`](RUNBOOK.md) | Comandos exactos: pruebas, builds, capturas, Blender, analítica, docs. |
 | [`PENDING.md`](PENDING.md) | Bugs, limitaciones y backlog priorizado. |
-| [`CHANGELOG.md`](CHANGELOG.md) | Historial de rondas 1–4. |
+| [`CHANGELOG.md`](CHANGELOG.md) | Historial de rondas 1–9. |
 | [`EVIDENCIAS.md`](EVIDENCIAS.md) | Mapa de las 4 evidencias y entregables. |
 | [`TOOLS.md`](TOOLS.md) | Herramientas de Editor, Blender, documentos y WebGL. |
 | [`ASSETS.md`](ASSETS.md) | Inventario de modelos, texturas, cielos, fuentes y materiales. |

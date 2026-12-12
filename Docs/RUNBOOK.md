@@ -52,7 +52,7 @@ python3 "$PROJECT/Docs/Tools/docs/summarize_tests.py"
 # → Docs/Evidencias/RESULTADO_PRUEBAS.md
 ```
 
-Resultado esperado (2026-12-12, ronda 7): **82 PlayMode → 68 OK + 14 omitidas, 4 EditMode OK,
+Resultado esperado (2026-12-12, ronda 9): **93 PlayMode → 75 OK + 18 omitidas, 4 EditMode OK,
 0 fallos** (~2 min). Las omitidas son generadores de capturas. Si una corrida no termina,
 matar el `Editor/Unity -batchmode` por PID (ver §11).
 Si sale `exit 198` / `No valid Unity Editor license found`: iniciar sesión en Unity Hub.

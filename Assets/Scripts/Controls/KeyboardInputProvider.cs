@@ -24,6 +24,7 @@ namespace NitroRhythm.Controls
 
         public float Throttle { get; private set; }
         public float Steer { get; private set; }
+        public bool JumpHeld { get; private set; }
 
         public bool ConsumeJump()
         {
@@ -48,6 +49,7 @@ namespace NitroRhythm.Controls
                     Throttle = (Input.GetKey(KeyCode.W) ? 1f : 0f) - (Input.GetKey(KeyCode.S) ? 1f : 0f);
                     Steer = (Input.GetKey(KeyCode.D) ? 1f : 0f) - (Input.GetKey(KeyCode.A) ? 1f : 0f);
                     if (Input.GetKeyDown(KeyCode.Space)) _jumpLatch = true;
+                    JumpHeld = Input.GetKey(KeyCode.Space);
                     if (Input.GetKeyDown(KeyCode.LeftControl)) _fireLatch = true;
                     break;
 
@@ -55,6 +57,7 @@ namespace NitroRhythm.Controls
                     Throttle = (Input.GetKey(KeyCode.UpArrow) ? 1f : 0f) - (Input.GetKey(KeyCode.DownArrow) ? 1f : 0f);
                     Steer = (Input.GetKey(KeyCode.RightArrow) ? 1f : 0f) - (Input.GetKey(KeyCode.LeftArrow) ? 1f : 0f);
                     if (Input.GetKeyDown(KeyCode.RightShift) || Input.GetKeyDown(KeyCode.Keypad0)) _jumpLatch = true;
+                    JumpHeld = Input.GetKey(KeyCode.RightShift) || Input.GetKey(KeyCode.Keypad0);
                     if (Input.GetKeyDown(KeyCode.Keypad1)) _fireLatch = true;
                     break;
 
@@ -63,6 +66,7 @@ namespace NitroRhythm.Controls
                     Steer = (Input.GetKey(KeyCode.L) ? 1f : 0f) - (Input.GetKey(KeyCode.J) ? 1f : 0f);
                     // U (not Right Shift / Numpad 0): those already belong to player 2.
                     if (Input.GetKeyDown(KeyCode.U)) _jumpLatch = true;
+                    JumpHeld = Input.GetKey(KeyCode.U);
                     if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter)) _fireLatch = true;
                     break;
             }

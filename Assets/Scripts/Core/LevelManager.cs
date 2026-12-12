@@ -11,7 +11,7 @@ namespace NitroRhythm.Core
     /// The end of each level contains a goal trigger that advances the player
     /// and sets a checkpoint; falling off the track respawns at the checkpoint.
     /// </summary>
-    public class LevelManager : MonoBehaviour
+    public partial class LevelManager : MonoBehaviour
     {
         [Header("Level Configuration")]
         [SerializeField] private int _totalLevels = 7;
@@ -270,9 +270,13 @@ namespace NitroRhythm.Core
 
             foreach (NitroRhythm.Audio.TrackSegment segment in plan.segments)
             {
-                SpawnPlatform(level, segment.startX, segment.length,
+                GameObject platformObject = SpawnPlatform(level, segment.startX, segment.length,
                     def != null ? def.Ground : (Color?)null,
                     def != null ? def.Accent : (Color?)null);
+                if (segment.feature != NitroRhythm.Audio.TrackFeature.None)
+                {
+                    SpawnRhythmFeature(segment, platformObject, level, plan);
+                }
 
                 if (segment.obstacleCount > 0)
                 {
@@ -356,7 +360,7 @@ namespace NitroRhythm.Core
                     {
                         if (candidate < 1 || candidate > count - 2 || chosen.Contains(candidate)) continue;
                         NitroRhythm.Audio.TrackSegment seg = plan.segments[candidate];
-                        bool clear = seg.obstacleCount == 0 && !seg.hasJumpPad && !seg.hasSpeedPad && !seg.hasRamp;
+                        bool clear = seg.obstacleCount == 0 && !seg.hasJumpPad && !seg.hasSpeedPad && !seg.hasRamp && seg.feature == NitroRhythm.Audio.TrackFeature.None;
                         if (clear) { pick = candidate; break; }
                     }
                 }
@@ -442,6 +446,14 @@ namespace NitroRhythm.Core
             CheckpointReached?.Invoke(position);
             Debug.Log($"[LevelManager] Checkpoint activated at {position}");
             return true;
+        }
+
+        /// <summary>Moves the respawn point forward without announcing a checkpoint (start of a hop run / flight).</summary>
+        public void SetRespawnPoint(Vector3 position)
+        {
+            if (position.x <= _currentCheckpoint.x) return;
+            position.y = _platformHeight;
+            _currentCheckpoint = position;
         }
 
         /// <summary>Teleports all active players to the current checkpoint, keeping forward speed.</summary>
@@ -627,7 +639,7 @@ namespace NitroRhythm.Core
             }
         }
 
-        private void SpawnPlatform(int level, float startX, float width, Color? baseColor = null, Color? accentColor = null)
+        private GameObject SpawnPlatform(int level, float startX, float width, Color? baseColor = null, Color? accentColor = null)
         {
             Vector3 center = new Vector3(startX + width * 0.5f, _platformHeight - PlatformThickness * 0.5f, 0f);
             Vector3 scale = new Vector3(width, PlatformThickness, _trackHalfWidth * 2f);
@@ -644,6 +656,7 @@ namespace NitroRhythm.Core
             {
                 renderer.sharedMaterial = VisualEntityFactory.CreateNeonMaterial(baseColor.Value, accentColor.Value, 0.4f);
             }
+            return platform;
         }
 
         /// <summary>Glowing strips along both long edges so the track reads clearly against the void.</summary>

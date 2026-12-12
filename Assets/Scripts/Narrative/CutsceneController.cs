@@ -155,7 +155,13 @@ namespace NitroRhythm.Narrative
                 Time.timeScale = 0f;
                 NitroRhythm.UI.LevelTransition.Play(cleared, () =>
                 {
-                    if (session.AdvanceLevel()) SceneFlow.LoadGameplay();
+                    if (session.AdvanceLevel())
+                    {
+                        // The last domain is preceded by the crossroads (Vox Null's offer).
+                        if (session.CurrentLevelIndex == PrototypeData.Instance.PlayableLevels.Length)
+                            NitroRhythm.UI.StoryScreen.Play(NitroRhythm.UI.StoryScreen.Story.Crossroads, SceneFlow.LoadGameplay);
+                        else SceneFlow.LoadGameplay();
+                    }
                     else NitroRhythm.UI.StoryScreen.Play(NitroRhythm.UI.StoryScreen.Story.Ending, SceneFlow.LoadResults);
                 });
                 return;

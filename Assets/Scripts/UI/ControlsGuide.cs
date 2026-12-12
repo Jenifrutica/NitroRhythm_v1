@@ -56,7 +56,8 @@ namespace NitroRhythm.UI
                 Rows = new[]
                 {
                     new Row("Acelerar", "W"), new Row("Frenar / reversa", "S"),
-                    new Row("Girar", "A", "D"), new Row("Saltar", "ESPACIO"),
+                    new Row("Girar", "A", "D"), new Row("Saltar / doble salto", "ESPACIO"),
+                    new Row("Mantener: planear", "ESPACIO"),
                 }
             };
             PlayerCard p2 = new PlayerCard
@@ -65,7 +66,8 @@ namespace NitroRhythm.UI
                 Rows = new[]
                 {
                     new Row("Acelerar", "ARRIBA"), new Row("Frenar / reversa", "ABAJO"),
-                    new Row("Girar", "IZQ.", "DER."), new Row("Saltar", "SHIFT DER."),
+                    new Row("Girar", "IZQ.", "DER."), new Row("Saltar / doble", "SHIFT DER."),
+                    new Row("Mantener: planear", "SHIFT DER."),
                 }
             };
             PlayerCard p3 = new PlayerCard
@@ -91,7 +93,7 @@ namespace NitroRhythm.UI
         {
             "META: el nivel avanza cuando llegan todos; al último se le esperan 6 s.",
             "K.O.: sin vida quedas fuera 5 s y revives en el último checkpoint.",
-            "Esquiva los ataques del villano al compás y recoge premios para turbo.",
+            "RITMO: salta y aterriza en el pulso (¡PERFECTO!) para sumar combo y turbo.",
         };
 
         /// <summary>Builds the guide centred in <paramref name="parent"/>; returns its root.</summary>

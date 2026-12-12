@@ -70,6 +70,7 @@ namespace NitroRhythm.Core
             Vector3 keptMomentum = rb != null ? rb.linearVelocity : Vector3.zero;
             keptMomentum.y = 0f;
 
+            entity.GetComponent<NitroRhythm.Player.PlayerKartController>()?.EndSpecialMode();
             entity.position = respawnPosition;
             entity.rotation = Quaternion.Euler(0f, 90f, 0f); // face down the +X track
 

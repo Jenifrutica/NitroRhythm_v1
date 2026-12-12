@@ -48,6 +48,10 @@ namespace NitroRhythm.Combat
         private float _warmup = WarmupSeconds;
         private int _lastBeat = -1;
         private float _desiredSpeed;
+
+        /// <summary>Void Crescendo: the "Acorde Eterno" silences Vox Null (no more attacks this race).</summary>
+        public static bool Silenced;
+        private float _hoverY = float.NaN;
         private float _lastJumpTime;
         private Rigidbody _rb;
         private LevelManager _levelManager;
@@ -109,6 +113,16 @@ namespace NitroRhythm.Combat
         private void FixedUpdate()
         {
             if (_playerControlled || _rb == null) return;
+
+            // Over hop runs and flights there is no floor: Vox Null hovers across at his last ground height.
+            NitroRhythm.Core.LevelManager lm = NitroRhythm.Core.LevelManager.Instance;
+            bool hovering = lm != null && lm.InFeatureZone(transform.position.x) && !float.IsNaN(_hoverY);
+            if (hovering)
+            {
+                _rb.linearVelocity = new Vector3(_desiredSpeed, (_hoverY - transform.position.y) * 6f, 0f);
+                return;
+            }
+            if (IsGrounded()) _hoverY = transform.position.y + 0.2f;
 
             // Same snappy gravity as the karts (the rigidbody keeps Unity's default as well).
             _rb.AddForce(Vector3.down * 15.2f, ForceMode.Acceleration);
@@ -265,7 +279,7 @@ namespace NitroRhythm.Combat
                 return;
             }
 
-            if (!ShouldFireNow()) return;
+            if (Silenced || !ShouldFireNow()) return;
 
             PlayerKartController target = FindClosestPlayer();
             if (target == null) return;

@@ -60,9 +60,9 @@ namespace NitroRhythm.UI
             Sprite art = def != null ? (UIArt.RoundedDomainShot(def.id) ?? UIArt.Domain(def.id)) : null;
             // The frame follows the illustration's own proportions (no empty bands around it).
             float artAspect = art != null ? art.rect.width / art.rect.height : 1.6f;
-            float cardHeight = Mathf.Clamp(820f / artAspect + 44f, 420f, 640f);
-            Image card = UIFactory.CreateCard(canvas.transform, "ArtCard", new Color(0.03f, 0.04f, 0.1f, 0.95f), accent, new Vector2(864f, cardHeight), Vector2.zero);
-            CenterPlace(card.rectTransform, new Vector2(400f, 30f), new Vector2(864f, cardHeight));
+            float cardHeight = Mathf.Clamp(756f / artAspect + 44f, 400f, 600f);
+            Image card = UIFactory.CreateCard(canvas.transform, "ArtCard", new Color(0.03f, 0.04f, 0.1f, 0.95f), accent, new Vector2(800f, cardHeight), Vector2.zero);
+            CenterPlace(card.rectTransform, new Vector2(420f, 30f), new Vector2(800f, cardHeight));
             card.raycastTarget = false;
             _animated.Add(card.rectTransform);
             if (art != null)
@@ -83,7 +83,7 @@ namespace NitroRhythm.UI
             // ---- left: number, name, rule, description, music chip
             TextMeshProUGUI label = UIFactory.CreateLabel(canvas.transform, "Number", $"DOMINIO {number} / {total}", 36f, accent, TextAlignmentOptions.Left);
             label.characterSpacing = 10f;
-            CenterPlace(label.rectTransform, new Vector2(-910f, 205f), new Vector2(760f, 50f), 0f);
+            CenterPlace(label.rectTransform, new Vector2(-800f, 205f), new Vector2(760f, 50f), 0f);
             _animated.Add(label.rectTransform);
 
             TextMeshProUGUI title = UIFactory.CreateTitle(canvas.transform, "Title", (def != null ? def.displayName : "DOMINIO").ToUpperInvariant(), 92f, Color.white, accent, TextAlignmentOptions.Left);
@@ -91,19 +91,22 @@ namespace NitroRhythm.UI
             title.enableAutoSizing = true;
             title.fontSizeMin = 46f;
             title.fontSizeMax = 92f;
-            CenterPlace(title.rectTransform, new Vector2(-910f, 118f), new Vector2(790f, 120f), 0f);
+            CenterPlace(title.rectTransform, new Vector2(-800f, 118f), new Vector2(760f, 120f), 0f);
             _animated.Add(title.rectTransform);
 
             Image rule = UIFactory.CreatePanel(canvas.transform, "Rule", accent, Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero);
             rule.sprite = UIFactory.BarSprite;
             rule.type = Image.Type.Sliced;
             rule.raycastTarget = false;
-            CenterPlace(rule.rectTransform, new Vector2(-910f, 42f), new Vector2(240f, 8f), 0f);
+            CenterPlace(rule.rectTransform, new Vector2(-800f, 42f), new Vector2(240f, 8f), 0f);
             _animated.Add(rule.rectTransform);
 
             TextMeshProUGUI description = UIFactory.CreateText(canvas.transform, "Description", def != null ? def.description : string.Empty, 34f, new Color(0.9f, 0.93f, 1f), TextAlignmentOptions.TopLeft);
             description.enableWordWrapping = true;
-            CenterPlace(description.rectTransform, new Vector2(-910f, -112f), new Vector2(780f, 190f), 0f);
+            description.enableAutoSizing = true;
+            description.fontSizeMin = 26f;
+            description.fontSizeMax = 34f;
+            CenterPlace(description.rectTransform, new Vector2(-800f, -112f), new Vector2(740f, 190f), 0f);
             _animated.Add(description.rectTransform);
 
             // With a player song, the chip tells which part of the song this domain races.
@@ -122,7 +125,7 @@ namespace NitroRhythm.UI
                 chip.sprite = UIFactory.RoundedSprite;
                 chip.type = Image.Type.Sliced;
                 chip.raycastTarget = false;
-                CenterPlace(chip.rectTransform, new Vector2(-910f, -250f), new Vector2(740f, 70f), 0f);
+                CenterPlace(chip.rectTransform, new Vector2(-800f, -250f), new Vector2(720f, 70f), 0f);
                 TextMeshProUGUI icon = UIFactory.CreateIcon(chip.transform, UIIcons.Music, 38f, accent);
                 icon.rectTransform.anchorMin = icon.rectTransform.anchorMax = new Vector2(0f, 0.5f);
                 icon.rectTransform.anchoredPosition = new Vector2(44f, 0f);

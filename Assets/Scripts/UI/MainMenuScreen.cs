@@ -24,7 +24,7 @@ namespace NitroRhythm.UI
 
         /// <summary>The boot splash plays once per session (not every time the menu is reopened).</summary>
         private static bool _splashShown;
-        public const string Version = "v1.7";
+        public const string Version = "v1.8";
 
         private void Start()
         {

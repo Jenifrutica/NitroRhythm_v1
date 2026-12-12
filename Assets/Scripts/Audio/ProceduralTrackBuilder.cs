@@ -133,8 +133,118 @@ namespace NitroRhythm.Audio
             }
 
             plan.levelLength = Mathf.Max(60f, x - levelStartX);
+            plan.domainId = level != null ? level.id : "default";
 
+            PlaceRhythmSections(plan, analysis, level, levelStartX, beatDistance, ramp, warmupSegments);
             return plan;
+        }
+
+        /// <summary>
+        /// Each domain's own rhythm sections (Guía 2): which ones appear, in what order. They repeat along
+        /// the level between normal stretches, so there is always something to read on the beat.
+        /// </summary>
+        public static TrackFeature[] Palette(string domainId)
+        {
+            switch (domainId)
+            {
+                case "percusalia": return new[] { TrackFeature.Drum, TrackFeature.HopRun, TrackFeature.Spikes, TrackFeature.Drum, TrackFeature.Spikes };
+                case "echoris": return new[] { TrackFeature.Gate, TrackFeature.Spikes, TrackFeature.HopRun, TrackFeature.Gate };
+                case "bassline_abyss": return new[] { TrackFeature.Collapse, TrackFeature.HopRun, TrackFeature.Drum, TrackFeature.Collapse };
+                case "arpeggion": return new[] { TrackFeature.Gate, TrackFeature.HopRun, TrackFeature.Spikes, TrackFeature.Gate };
+                case "treble_spire": return new[] { TrackFeature.Flight, TrackFeature.HopRun, TrackFeature.Gate, TrackFeature.Flight };
+                case "noctua_chord": return new[] { TrackFeature.Dissonance, TrackFeature.Spikes, TrackFeature.Flight, TrackFeature.Dissonance };
+                case "void_crescendo": return new[] { TrackFeature.HopRun, TrackFeature.Gate, TrackFeature.Spikes, TrackFeature.Flight, TrackFeature.Dissonance, TrackFeature.Collapse };
+                default: return new[] { TrackFeature.Spikes, TrackFeature.HopRun, TrackFeature.Gate };
+            }
+        }
+
+        private static bool IsLong(TrackFeature f) => f == TrackFeature.HopRun || f == TrackFeature.Flight;
+
+        private static void PlaceRhythmSections(ProceduralTrackPlan plan, AudioAnalysisResult analysis, LevelDefinition level,
+            float levelStartX, float beatDistance, float ramp, int warmupSegments)
+        {
+            TrackFeature[] palette = Palette(plan.domainId);
+            System.Collections.Generic.List<TrackSegment> source = new System.Collections.Generic.List<TrackSegment>(plan.segments);
+            plan.segments.Clear();
+
+            int counter = 0;
+            int cooldown = 1;
+            int rest = Mathf.RoundToInt(Mathf.Lerp(2f, 1f, ramp));   // normal stretches between sections
+            int lane = 0;
+            int i = 0;
+            while (i < source.Count)
+            {
+                TrackSegment seg = source[i];
+                bool eligible = i > warmupSegments && i < source.Count - 2 && cooldown <= 0;
+                if (eligible)
+                {
+                    TrackFeature kind = palette[counter % palette.Length];
+                    if (IsLong(kind))
+                    {
+                        int wanted = kind == TrackFeature.Flight ? 9 : Mathf.RoundToInt(Mathf.Lerp(7f, 10f, ramp));
+                        float start = seg.startX;
+                        int j = i;
+                        float end = start;
+                        while (j < source.Count - 1)
+                        {
+                            end = source[j].startX + source[j].length + source[j].gap;
+                            j++;
+                            if (Mathf.RoundToInt((end - start) / beatDistance) >= wanted) break;
+                        }
+                        int spanBeats = Mathf.RoundToInt((end - start) / beatDistance);
+                        if (spanBeats >= 6)
+                        {
+                            TrackSegment merged = new TrackSegment
+                            {
+                                startX = start,
+                                runwayBeats = 2,
+                                length = 2f * beatDistance,
+                                gap = (spanBeats - 2) * beatDistance,
+                                feature = kind,
+                                beatDistance = beatDistance,
+                                speedMultiplier = seg.speedMultiplier
+                            };
+                            int sectionBeats = spanBeats - 2;
+                            merged.lanes = new float[sectionBeats];
+                            merged.heights = new float[sectionBeats];
+                            int firstBeat = Mathf.RoundToInt((start - levelStartX) / beatDistance) + 2;
+                            for (int b = 0; b < sectionBeats; b++)
+                            {
+                                float treble = analysis.Normalized(analysis.GetTreble(firstBeat + b));
+                                float bass = analysis.Normalized(analysis.GetBass(firstBeat + b));
+                                // The melody moves the path: a bright note steps to the side, alternating so it zig-zags.
+                                if (b > 0 && (treble > 0.45f || b % 3 == 0)) lane += ((firstBeat + b) % 2 == 0 ? 1 : -1);
+                                if (lane > 1) lane = 0;
+                                if (lane < -1) lane = 0;
+                                merged.lanes[b] = lane;
+                                merged.heights[b] = kind == TrackFeature.Flight ? Mathf.Clamp01(0.3f + treble * 0.7f) : Mathf.Clamp01(bass * 0.8f);
+                            }
+                            plan.segments.Add(merged);
+                            i = j;
+                            counter++;
+                            cooldown = rest + 1;
+                            continue;
+                        }
+                    }
+                    else if (seg.length >= Mathf.Min(beatDistance * 0.55f, 7f))
+                    {
+                        seg.feature = kind;
+                        seg.beatDistance = beatDistance;
+                        seg.obstacleKind = ObstacleKind.None;
+                        seg.obstacleCount = 0;
+                        seg.hasJumpPad = false;
+                        seg.hasRamp = false;
+                        counter++;
+                        cooldown = rest;
+                        plan.segments.Add(seg);
+                        i++;
+                        continue;
+                    }
+                }
+                plan.segments.Add(seg);
+                cooldown--;
+                i++;
+            }
         }
     }
 }

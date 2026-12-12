@@ -13,7 +13,11 @@
       "power": 6,
       "kartModel": "Kart_Neon_01",
       "pilotModel": "Piloto_Neon_01",
-      "pilotOffset": { "x": -2.82, "y": 0.75, "z": 0.12 },
+      "pilotOffset": {
+        "x": -2.82,
+        "y": 0.75,
+        "z": 0.12
+      },
       "pilotScale": 1.3,
       "texture": "Lyra",
       "description": "Kart de agua sonora. Agilidad y derrapes suaves como curvas melódicas."
@@ -29,7 +33,11 @@
       "power": 8,
       "kartModel": "Kart_Neon_02",
       "pilotModel": "Piloto_Neon_02",
-      "pilotOffset": { "x": 2.36, "y": 0.37, "z": -0.08 },
+      "pilotOffset": {
+        "x": 2.36,
+        "y": 0.37,
+        "z": -0.08
+      },
       "texture": "Karel",
       "description": "Máquina de precisión. Propulsor azul claro como único grito de energía."
     },
@@ -44,7 +52,11 @@
       "power": 10,
       "kartModel": "Kart_Neon_03",
       "pilotModel": "Piloto_Neon_03",
-      "pilotOffset": { "x": -0.11, "y": 0.45, "z": -0.04 },
+      "pilotOffset": {
+        "x": -0.11,
+        "y": 0.45,
+        "z": -0.04
+      },
       "texture": "Vox",
       "description": "Kart gris con orbe purpura. Anti-armonía y poder que absorbe en lugar de emitir."
     }
@@ -78,7 +90,7 @@
       "isPlayable": true,
       "isCinematic": false,
       "musicHint": "Percusión / kick marcado",
-      "description": "Reino dorado donde el ritmo sostiene el terreno. Tambores vivientes y trampas rítmicas."
+      "description": "Reino dorado donde el ritmo sostiene el terreno. Salta las ondas de los tambores vivientes y cruza los pinchos cuando bajan."
     },
     {
       "index": 2,
@@ -93,7 +105,7 @@
       "isPlayable": true,
       "isCinematic": false,
       "musicHint": "Sinte arpegiado / delay",
-      "description": "Ciudad espejo donde los errores se replican infinitamente."
+      "description": "Ciudad espejo donde los errores se replican. Cada salto fuera de ritmo crea un eco que te persigue; los muros abren un carril por pulso."
     },
     {
       "index": 3,
@@ -108,7 +120,7 @@
       "isPlayable": true,
       "isCinematic": false,
       "musicHint": "Sub-bass profundo",
-      "description": "Abismo oscuro donde la gravedad responde a las frecuencias bajas."
+      "description": "Abismo donde el bajo decide si hay suelo. Las plataformas y baldosas se desploman tras pisarlas: un salto por pulso."
     },
     {
       "index": 4,
@@ -123,7 +135,7 @@
       "isPlayable": true,
       "isCinematic": false,
       "musicHint": "Arpegios cristalinos",
-      "description": "Selva cristalina donde los árboles-arpa cantan y responden al ritmo."
+      "description": "Selva cristalina de árboles-arpa. El camino de cristal solo aparece si aterrizas al ritmo; sigue la flecha de los muros de sonido."
     },
     {
       "index": 5,
@@ -138,7 +150,7 @@
       "isPlayable": true,
       "isCinematic": false,
       "musicHint": "Notas agudas / lead",
-      "description": "Montaña flotante celestial donde las notas agudas impulsan hacia arriba."
+      "description": "Montaña celestial donde las notas agudas impulsan hacia arriba. Usa el trampolín, vuela por los anillos y pisa las nubes antes de que se disuelvan."
     },
     {
       "index": 6,
@@ -153,7 +165,7 @@
       "isPlayable": true,
       "isCinematic": false,
       "musicHint": "Jazz / swing improvisado",
-      "description": "Espacio estelar oscuro con ritmos de jazz flexible e impredecible."
+      "description": "Cosmos de jazz sin compás rígido. Las disonancias cambian de carril a contratiempo: siente el swing para esquivarlas."
     },
     {
       "index": 7,
@@ -168,7 +180,7 @@
       "isPlayable": true,
       "isCinematic": false,
       "musicHint": "Crescendo final",
-      "description": "El vacío absoluto donde solo el latido del corazon marca el ritmo."
+      "description": "El vacío absoluto: solo late el corazón. Encadena saltos PERFECTOS para quebrar la disonancia de Vox Null con el Acorde Eterno."
     },
     {
       "index": 8,
@@ -183,7 +195,7 @@
       "isPlayable": false,
       "isCinematic": true,
       "musicHint": "Tensión / silencio",
-      "description": "Momento de decision crucial antes de enfrentar el vacio final."
+      "description": "Momento de decisión crucial antes de enfrentar el vacío final."
     },
     {
       "index": 9,
@@ -198,93 +210,117 @@
       "isPlayable": false,
       "isCinematic": true,
       "musicHint": "Acorde eterno",
-      "description": "El universo restaurado en equilibrio perfecto. Luz y sombra en sincronia."
+      "description": "El universo restaurado en equilibrio perfecto. Luz y sombra en sincronía."
     }
   ],
   "cutscenes": [
     {
       "id": "intro",
-      "title": "CONSERVATORIO ARMONICO",
+      "title": "CONSERVATORIO ARMÓNICO",
       "speaker": "vox",
       "backgroundHex": "#4B5563",
-      "taunt": "El silencio se acerca... y ustedes no podran detenerlo!",
+      "taunt": "El silencio se acerca... ¡y ustedes no podrán detenerlo!",
       "lines": [
-        "Vox Null corrompe la armonia del reino.",
+        "Vox Null corrompe la armonía del reino.",
         "Lyra Pulse y Karel Volt despiertan sus karts.",
-        "Persigan al villano a traves de los 7 dominios musicales."
+        "Persigan al villano a través de los 7 dominios musicales."
       ],
       "nextLevelId": "percusalia"
     },
     {
       "id": "outro_percusalia",
-      "title": "PERCUSALIA COMPLETADA",
+      "title": "PERCUSALIA LIBERADA",
       "speaker": "vox",
       "backgroundHex": "#D97706",
-      "taunt": "Demasiado lentos, heroes! MWAHAHAHA!",
-      "lines": [ "El ritmo primitivo ya no los sostiene.", "Vox Null escapa hacia la ciudad espejo." ],
+      "taunt": "¡Demasiado lentos, héroes! ¡MWAHAHAHA!",
+      "lines": [
+        "Los tambores vivientes vuelven a latir a su ritmo.",
+        "Vox Null huye a Echoris, la ciudad espejo donde cada error se repite."
+      ],
       "nextLevelId": "echoris"
     },
     {
       "id": "outro_echoris",
-      "title": "ECHORIS COMPLETADA",
+      "title": "ECHORIS LIBERADA",
       "speaker": "vox",
       "backgroundHex": "#2563EB",
-      "taunt": "Sus errores se multiplicaran sin mi!",
-      "lines": [ "Los ecos hostiles quedan atras.", "El villano cae hacia el abismo profundo." ],
+      "taunt": "¡Sus errores se multiplicarán sin mí!",
+      "lines": [
+        "Los ecos hostiles se apagan en los espejos.",
+        "El villano se hunde en Bassline Abyss, donde el bajo decide si hay suelo."
+      ],
       "nextLevelId": "bassline_abyss"
     },
     {
       "id": "outro_bassline_abyss",
-      "title": "BASSLINE ABYSS COMPLETADA",
+      "title": "BASSLINE ABYSS LIBERADO",
       "speaker": "vox",
       "backgroundHex": "#5B21B6",
-      "taunt": "La gravedad tambien me obedece a mi!",
-      "lines": [ "Las frecuencias bajas pierden su peso.", "Vox Null emerge en la selva cristalina." ],
+      "taunt": "¡La gravedad también me obedece a mí!",
+      "lines": [
+        "Las frecuencias bajas recuperan su peso.",
+        "Vox Null emerge en Arpeggion: allí el camino de cristal solo aparece al ritmo."
+      ],
       "nextLevelId": "arpeggion"
     },
     {
       "id": "outro_arpeggion",
-      "title": "ARPEGGION COMPLETADA",
+      "title": "ARPEGGION LIBERADA",
       "speaker": "vox",
       "backgroundHex": "#059669",
-      "taunt": "Ni la armonia de los arboles me detiene!",
-      "lines": [ "Los acordes disonantes se apagan.", "El villano asciende hacia la montana celestial." ],
+      "taunt": "¡Ni la armonía de los árboles me detiene!",
+      "lines": [
+        "Los árboles-arpa vuelven a cantar afinados.",
+        "El villano asciende a Treble Spire, la montaña donde las notas agudas permiten volar."
+      ],
       "nextLevelId": "treble_spire"
     },
     {
       "id": "outro_treble_spire",
-      "title": "TREBLE SPIRE COMPLETADA",
+      "title": "TREBLE SPIRE LIBERADA",
       "speaker": "vox",
       "backgroundHex": "#E5E7EB",
-      "taunt": "Las notas mas altas tambien caen!",
-      "lines": [ "La cumbre queda en silencio.", "Vox Null se oculta en el cosmos nocturno." ],
+      "taunt": "¡Las notas más altas también caen!",
+      "lines": [
+        "La cumbre vuelve a brillar.",
+        "Vox Null se oculta en Noctua Chord, un cosmos de jazz sin compás rígido."
+      ],
       "nextLevelId": "noctua_chord"
     },
     {
       "id": "outro_noctua_chord",
-      "title": "NOCTUA CHORD COMPLETADA",
+      "title": "NOCTUA CHORD LIBERADA",
       "speaker": "vox",
       "backgroundHex": "#1F2937",
-      "taunt": "El jazz no tiene reglas... y yo tampoco!",
-      "lines": [ "La improvisacion se desvanece.", "Solo queda el vacio del crescendo final." ],
+      "taunt": "El jazz no tiene reglas... ¡y yo tampoco!",
+      "lines": [
+        "La improvisación recupera su swing.",
+        "Solo queda el vacío... pero antes, una encrucijada."
+      ],
       "nextLevelId": "void_crescendo"
     },
     {
       "id": "outro_void_crescendo",
-      "title": "VOID CRESCENDO COMPLETADA",
+      "title": "VOID CRESCENDO",
       "speaker": "vox",
       "backgroundHex": "#000000",
       "taunt": "Imposible... mi frecuencia cero... se apaga...",
-      "lines": [ "El vacío absoluto es derrotado.", "Pero una ultima eleccion los espera en la Encrucijada." ],
+      "lines": [
+        "El Acorde Eterno rompe el silencio absoluto.",
+        "Harmonya vuelve a sonar."
+      ],
       "nextLevelId": "encrucijada"
     },
     {
       "id": "encrucijada",
       "title": "ENCRUCIJADA",
-      "speaker": "lyra",
+      "speaker": "vox",
       "backgroundHex": "#7F1D1D",
-      "taunt": "Hay que elegir: continuar o retroceder.",
-      "lines": [ "El peso de elegir: continuar la persecucion o abandonar.", "Lyra y Karel eligen continuar." ],
+      "taunt": "Ríndanse. El silencio será eterno... y sin dolor.",
+      "lines": [
+        "Vox Null ofrece rendirse ante el vacío.",
+        "Lyra y Karel eligen continuar."
+      ],
       "nextLevelId": "harmonya"
     },
     {
@@ -292,8 +328,11 @@
       "title": "RENACIMIENTO DE HARMONYA",
       "speaker": "lyra",
       "backgroundHex": "#8B5CF6",
-      "taunt": "La sinfonia continuara... en equilibrio eterno.",
-      "lines": [ "Todos los dominios reunidos.", "Luz y sombra en sincronia. Fin del viaje." ],
+      "taunt": "La sinfonía continuará... en equilibrio eterno.",
+      "lines": [
+        "Los siete dominios vuelven a sonar juntos.",
+        "Luz y sombra en sincronía. Fin del viaje."
+      ],
       "nextLevelId": ""
     }
   ]
