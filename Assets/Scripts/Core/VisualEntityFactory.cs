@@ -72,6 +72,7 @@ namespace NitroRhythm.Core
 
             // Procedural kart/pilot animation (lean, pitch, squash, K.O. spin...).
             NitroRhythm.Player.KartAnimator.Install(entity);
+            NitroRhythm.Player.KartFx.Install(entity, color);   // boost trails, landing dust, hit sparks
 
             return entity;
         }

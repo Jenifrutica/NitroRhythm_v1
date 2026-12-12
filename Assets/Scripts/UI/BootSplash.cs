@@ -87,7 +87,7 @@ namespace NitroRhythm.UI
             {
                 float e = 1f - Mathf.Pow(1f - k, 3f);
                 logo.localScale = Vector3.one * Mathf.Lerp(1.25f, 1f, e);
-                flash.color = new Color(1f, 1f, 1f, k < 0.15f ? k / 0.15f * 0.8f : Mathf.Lerp(0.8f, 0f, (k - 0.15f) / 0.85f));
+                flash.color = new Color(1f, 1f, 1f, k < 0.12f ? k / 0.12f * 0.35f : Mathf.Lerp(0.35f, 0f, (k - 0.12f) / 0.6f));
                 ring.rectTransform.sizeDelta = Vector2.one * Mathf.Lerp(200f, 2400f, e);
                 ring.color = new Color(UIFactory.NeonCyan.r, UIFactory.NeonCyan.g, UIFactory.NeonCyan.b, 1f - k);
                 tagline.alpha = Mathf.Clamp01((k - 0.4f) * 2f);
@@ -115,7 +115,7 @@ namespace NitroRhythm.UI
         private IEnumerator Wait(float seconds)
         {
             float t = 0f;
-            while (t < seconds && !_skip) { t += Time.unscaledDeltaTime; yield return null; }
+            while (t < seconds && !_skip) { t += NitroRhythm.Core.UiTime.Delta; yield return null; }
         }
 
         private IEnumerator Animate(float duration, System.Action<float> step, bool ignoreSkip = false)
@@ -125,7 +125,7 @@ namespace NitroRhythm.UI
             {
                 step(Mathf.Clamp01(t / duration));
                 yield return null;
-                t += Time.unscaledDeltaTime;
+                t += NitroRhythm.Core.UiTime.Delta;
             }
             step(1f);
         }

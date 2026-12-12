@@ -74,7 +74,8 @@ namespace NitroRhythm.Player
             animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
 
             _graph = PlayableGraph.Create($"Pilot_{name}");
-            _graph.SetTimeUpdateMode(DirectorUpdateMode.UnscaledGameTime);   // keeps cheering during pauses/cutscenes
+            // Unscaled: keeps cheering during pauses/cutscenes (game time while recording footage at a fixed step).
+            _graph.SetTimeUpdateMode(Time.captureDeltaTime > 0f ? DirectorUpdateMode.GameTime : DirectorUpdateMode.UnscaledGameTime);
             _mixer = AnimationMixerPlayable.Create(_graph, Order.Length);
             for (int i = 0; i < Order.Length; i++)
             {
@@ -121,7 +122,7 @@ namespace NitroRhythm.Player
         private void Update()
         {
             if (!_ready) return;
-            float dt = Time.unscaledDeltaTime;
+            float dt = NitroRhythm.Core.UiTime.Delta;
             float k = 1f - Mathf.Exp(-10f * dt);
             _celebrateTimer = Mathf.Max(0f, _celebrateTimer - dt);
             _hitTimer = Mathf.Max(0f, _hitTimer - dt);

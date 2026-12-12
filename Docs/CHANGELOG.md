@@ -2,6 +2,20 @@
 
 Historial de rondas de desarrollo. Fechas del entorno de trabajo.
 
+## Ronda 8 — Pulido final, tráiler y portada (2026-12-12)
+
+- **Cuenta regresiva** al empezar cada dominio (`RaceCountdown`): 3, 2, 1, ¡YA! al tempo de la
+  canción, con aro y golpe de escala; la música arranca en el pulso 0 justo con el ¡YA!.
+- **Efectos del kart** (`KartFx`): estelas de turbo, polvo al aterrizar, chispas al recibir un
+  golpe y confeti en la meta. Ecualizador con picos que caen y brillo más contenido.
+- **Diálogo del villano** con su retrato real (antes era un bloque de color) y el nombre debajo.
+- Destello del logo de inicio más suave.
+- `UiTime`: las animaciones de interfaz usan un reloj que respeta la grabación a paso fijo.
+- **Tráiler** (47 s, 1080p, música del juego) grabado del juego real con `TrailerRecorder` y
+  montado con `Docs/Tools/trailer/make_trailer.py`; **portada** (16:9) y **cartel** (9:16) en 4K
+  con `CaptureKeyArt` + `make_cover.py`. Versiones ligeras en `Docs/Marketing/`.
+- Pruebas: 86 PlayMode (69 OK, 17 generadores omitidos) + 4 EditMode, 0 fallos. Versión v1.7.
+
 ## Ronda 7 — Lista para presentar (2026-12-12)
 
 - **Historia animada 2D** (`StoryScreen`): introducción al iniciar la partida (Harmonya, Vox Null,

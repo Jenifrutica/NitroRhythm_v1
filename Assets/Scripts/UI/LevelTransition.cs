@@ -310,7 +310,7 @@ namespace NitroRhythm.UI
             for (int i = 0; i < speed.Length; i++) speed[i] = 1400f + (i * 397 % 1000);
             while (this != null && lines.Count > 0 && lines[0] != null)
             {
-                float dt = Time.unscaledDeltaTime;
+                float dt = NitroRhythm.Core.UiTime.Delta;
                 for (int i = 0; i < lines.Count; i++)
                 {
                     Vector2 p = lines[i].anchoredPosition;
@@ -375,7 +375,7 @@ namespace NitroRhythm.UI
             {
                 step(Mathf.Clamp01(t / duration));
                 yield return null;
-                t += Time.unscaledDeltaTime;
+                t += NitroRhythm.Core.UiTime.Delta;
             }
             step(1f);
         }

@@ -195,14 +195,10 @@ namespace NitroRhythm.UI
             if (!_active) return;
 
             // A scene-load hitch (seconds long in the browser) must not use up the card's display time.
-            _timer += Mathf.Min(Time.unscaledDeltaTime, 0.1f);
+            _timer += Mathf.Min(NitroRhythm.Core.UiTime.Delta, 0.1f);
             bool skip = Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return) || Input.GetMouseButtonDown(0);
             if (skip && _timer > 0.4f) _timer = Mathf.Max(_timer, _holdSeconds);
 
-            if (_timer >= _holdSeconds && Time.timeScale == 0f && !_guideAfterCard)
-            {
-                Time.timeScale = _previousTimeScale;
-            }
 
             if (_animated != null)
             {
@@ -235,6 +231,11 @@ namespace NitroRhythm.UI
                     GameSession session = GameSession.EnsureExists();
                     session.ControlsGuideShown = true;
                     ControlsOverlay.Show(session.Mode, true);   // keeps the game frozen until the player closes it
+                }
+                else if (NitroRhythm.Audio.AudioReactiveMusicController.Instance == null && Time.timeScale == 0f)
+                {
+                    // No music controller (and so no 3-2-1 countdown): resume right away.
+                    Time.timeScale = _previousTimeScale;
                 }
             }
         }

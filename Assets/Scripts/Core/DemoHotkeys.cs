@@ -62,7 +62,7 @@ namespace NitroRhythm.Core
             float t = 0f;
             while (t < 2f)
             {
-                t += Time.unscaledDeltaTime;
+                t += NitroRhythm.Core.UiTime.Delta;
                 _toast.alpha = t < 1.5f ? 1f : 1f - (t - 1.5f) * 2f;
                 yield return null;
             }

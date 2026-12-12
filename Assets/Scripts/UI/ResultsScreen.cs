@@ -152,7 +152,7 @@ namespace NitroRhythm.UI
         private void Update()
         {
             if (_scoreText == null) return;
-            _clock += Time.unscaledDeltaTime;
+            _clock += NitroRhythm.Core.UiTime.Delta;
             float t = Mathf.Clamp01((_clock - 0.4f) / 1.6f);
             _shownScore = Mathf.Lerp(0f, _finalScore, 1f - Mathf.Pow(1f - t, 3f));
             _scoreText.text = Mathf.RoundToInt(_shownScore).ToString("D6");

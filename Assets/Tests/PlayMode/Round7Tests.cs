@@ -82,6 +82,21 @@ namespace NitroRhythm.Tests
             Object.Destroy(canvas.gameObject);
         }
 
+        [UnityTest]
+        public IEnumerator RaceCountdown_FreezesThenStartsOnGo()
+        {
+            bool go = false;
+            RaceCountdown.Play(0.45f, () => go = true);
+            yield return null;
+            Assert.IsTrue(RaceCountdown.IsRunning);
+            Assert.AreEqual(0f, Time.timeScale, "Durante el 3-2-1 el juego espera.");
+            yield return WaitUntil(() => go, 6f);
+            Assert.IsTrue(go, "En ¡YA! arranca la música y la carrera.");
+            Assert.AreEqual(1f, Time.timeScale);
+            yield return new WaitForSecondsRealtime(1f);
+            Assert.IsNull(GameObject.Find("RaceCountdown"), "La cuenta regresiva se limpia sola.");
+        }
+
         [Test]
         public void DemoInvulnerability_IgnoresTheVillainHits()
         {

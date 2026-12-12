@@ -161,7 +161,7 @@ namespace NitroRhythm.UI
         {
             if (!_open) return;
             Vector2 p = _roll.anchoredPosition;
-            p.y += RollSpeed * Time.unscaledDeltaTime;
+            p.y += RollSpeed * NitroRhythm.Core.UiTime.Delta;
             if (p.y > _rollHeight + 60f) p.y = -820f;   // loop the roll
             _roll.anchoredPosition = p;
             if (Time.unscaledTime - _openedAt > 0.4f && (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.Space))) Hide();
@@ -174,7 +174,7 @@ namespace NitroRhythm.UI
             float start = _group.alpha, t = 0f;
             while (t < 0.25f)
             {
-                t += Time.unscaledDeltaTime;
+                t += NitroRhythm.Core.UiTime.Delta;
                 _group.alpha = Mathf.Lerp(start, target, t / 0.25f);
                 yield return null;
             }

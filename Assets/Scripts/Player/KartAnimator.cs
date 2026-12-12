@@ -51,6 +51,9 @@ namespace NitroRhythm.Player
 
         public Transform Pivot => _pivot;
 
+        /// <summary>Raised on landing with the impact strength 0..1 (dust, sounds).</summary>
+        public event System.Action<float> Landed;
+
         /// <summary>Moves the kart and pilot models of a kart entity under an animated pivot.</summary>
         public static KartAnimator Install(GameObject entity)
         {
@@ -197,7 +200,7 @@ namespace NitroRhythm.Player
             if (grounded && !_wasGrounded)
             {
                 float impact = Mathf.Clamp01(-_verticalSpeed / 18f);
-                if (impact > 0.1f) { _squash = 1f - 0.22f * impact; _squashVelocity = 0f; }
+                if (impact > 0.1f) { _squash = 1f - 0.22f * impact; _squashVelocity = 0f; Landed?.Invoke(impact); }
             }
             else if (!grounded && _wasGrounded && velocity.y > 4f)
             {

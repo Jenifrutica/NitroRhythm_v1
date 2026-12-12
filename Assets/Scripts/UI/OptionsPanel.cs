@@ -92,7 +92,7 @@ namespace NitroRhythm.UI
             float t = 0f;
             while (t < 0.18f)
             {
-                t += Time.unscaledDeltaTime;
+                t += NitroRhythm.Core.UiTime.Delta;
                 _group.alpha = Mathf.Lerp(start, target, t / 0.18f);
                 yield return null;
             }

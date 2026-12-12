@@ -69,7 +69,7 @@ namespace NitroRhythm.UI
             float t = 0f;
             while (t < duration)
             {
-                t += Time.unscaledDeltaTime;
+                t += NitroRhythm.Core.UiTime.Delta;
                 _alpha = Mathf.Lerp(from, to, Mathf.SmoothStep(0f, 1f, t / duration));
                 _overlay.color = new Color(0.01f, 0.01f, 0.04f, _alpha);
                 yield return null;

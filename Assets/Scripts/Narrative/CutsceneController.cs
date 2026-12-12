@@ -111,7 +111,7 @@ namespace NitroRhythm.Narrative
         {
             if (!_playing || !_escaping) return;
 
-            _escapeTimer += Time.unscaledDeltaTime;
+            _escapeTimer += NitroRhythm.Core.UiTime.Delta;
             float progress = Mathf.Clamp01(_escapeTimer / Mathf.Max(0.1f, _escapeDuration));
 
             if (_villain != null)

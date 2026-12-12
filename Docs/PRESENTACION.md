@@ -9,7 +9,9 @@ Duración sugerida: **6 a 8 minutos** de demostración en vivo.
 - [ ] Probar el sonido (la música es parte de la mecánica).
 - [ ] Tener a mano una canción corta en MP3 (1 a 3 minutos) para mostrar **TU CANCIÓN**.
 - [ ] Pantalla en 16:9 (1920x1080 o 1280x720).
-- [ ] Plan B: el video o las capturas de `Docs/Capturas/Despues/ronda6` y `ronda7`.
+- [ ] Plan B: el tráiler `Docs/Marketing/NitroRhythm_trailer_720p.mp4` (1080p en el Release v1.7)
+      o las capturas de `Docs/Capturas/Despues/ronda7` y `ronda8`.
+- [ ] Opcional: abrir con el tráiler (47 s) antes de la demo en vivo.
 
 ## Atajos para la demo (no aparecen en el juego)
 
@@ -30,14 +32,14 @@ Duración sugerida: **6 a 8 minutos** de demostración en vivo.
    canción se reparte en 7 tramos, uno por mundo.
 4. **Historia (20 s).** Dejar correr un panel de la historia (Vox Null corrompe la armonía) y saltar con Esc.
 5. **Primer dominio (2 min).** Tarjeta del dominio con su tramo de canción. Conducir y saltar al
-   ritmo: los huecos llegan justo en los golpes de la música (líneas de pulso en la pista).
+   ritmo (tras la cuenta 3, 2, 1, ¡YA!): los huecos llegan justo en los golpes de la música (líneas de pulso en la pista).
    Señalar: villano que ataca al compás (marca roja), animaciones del piloto (gira el volante,
    se cubre al recibir un golpe), ecualizador y luces que laten.
 6. **Cambio de dominio (1 min).** Pulsar **F5**: huida del villano y animación 2D con el mapa de
    dominios. Mostrar uno o dos mundos más (F5 de nuevo).
 7. **Final (1 min).** En el dominio 7 pulsar F5: historia final "Harmonya renace" y pantalla de
    resultados con el rango.
-8. **Cierre (30 s).** Mencionar: Unity 6, C#, 82 pruebas automáticas, versiones para Windows,
+8. **Cierre (30 s).** Mencionar: Unity 6, C#, 90 pruebas automáticas, versiones para Windows,
    Linux, macOS y web, y la planeación con SCRUM (evidencias GA6).
 
 ## Preguntas frecuentes

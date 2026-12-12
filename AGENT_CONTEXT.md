@@ -18,9 +18,9 @@
   de 1–3 jugadores. Evidencia SENA **GA5-220501087**.
 - **Estado:** jugable, 4 escenas, 7 dominios, build WebGL/Linux, **canciones locales del
   jugador**, pista al compás, pilotos con huesos y animaciones, transición 2D y ejecutables
-  Linux/Windows/macOS/Web (ronda 6), historia animada, logo, créditos y atajos de demo (ronda 7). Pruebas: 82 PlayMode (68 OK, 14 omitidas) + 4 EditMode OK, 0 fallos (2026-12-12).
+  Linux/Windows/macOS/Web (ronda 6), historia animada, logo, créditos y atajos de demo (ronda 7), cuenta regresiva, efectos del kart, tráiler y portada (ronda 8). Pruebas: 86 PlayMode (69 OK, 17 omitidas) + 4 EditMode OK, 0 fallos (2026-12-12).
 - **Repo:** https://github.com/Jenifrutica/NitroRhythm_v1 (público) · `main` limpio.
-- **Release:** https://github.com/Jenifrutica/NitroRhythm_v1/releases/tag/v1.6 (Web, Windows, Linux, macOS)
+- **Release:** https://github.com/Jenifrutica/NitroRhythm_v1/releases/tag/v1.7 (Web, Windows, Linux, macOS)
 - **No hay nada pendiente de commit.** `git status` vacío.
 
 ### Primeros 10 minutos (haz esto)
@@ -185,8 +185,9 @@ Carga: `Resources.Load<TextAsset>("NitroRhythm/prototype_data")` → `PrototypeD
 
 ## 6. Pruebas y verificación
 
-- **Última ejecución completa (2026-12-12, ronda 7)**: PlayMode 82 casos → **68 OK, 0 fallos,
-  14 omitidos** (generadores de capturas que solo corren con `NITRO_SHOT_DIR`);
+- **Última ejecución completa (2026-12-12, ronda 8)**: PlayMode 86 casos → **69 OK, 0 fallos,
+  17 omitidos** (generadores de capturas, tráiler y portada: solo corren con `NITRO_SHOT_DIR`,
+  `NITRO_TRAILER_DIR` o `NITRO_KEYART_DIR` y con gráficos, es decir sin `-nographics`);
   **EditMode** 4 OK. Detalle: `Docs/Evidencias/RESULTADO_PRUEBAS.md`.
 - La batería completa tarda ~2 min. Las pruebas que cargan `02_Gameplay` con
   `BeginRun()` deben poner `ControlsGuideShown = true`: la guía del primer nivel pausa
@@ -194,6 +195,11 @@ Carga: `Resources.Load<TextAsset>("NitroRhythm/prototype_data")` → `PrototypeD
 - Lanzar con `timeout` y, si vence, matar el `Editor/Unity -batchmode` por PID (el
   `timeout` solo cierra el envoltorio de flatpak y el editor huérfano bloquea el proyecto).
 - Archivos: `Assets/Tests/PlayMode/*`, `Assets/Tests/EditMode/SceneSetupTests.cs`.
+- **Tráiler**: `NITRO_TRAILER_DIR=<dir>` + filtro `NitroRhythm.Tests.TrailerRecorder` graba ~3.100
+  fotogramas 1080p a 30 fps (paso fijo `Time.captureDeltaTime`, ~8 min) y exporta la música en WAV;
+  después `python3 Docs/Tools/trailer/make_trailer.py <dir> salida.mp4`. Portada:
+  `NITRO_KEYART_DIR=<dir>` + `GameplayEvidenceCapture.CaptureKeyArt`, luego `make_cover.py <dir> <salida>`.
+  El kart lo conduce `TrailerDriver` con puentes invisibles en los huecos (solo en la grabación).
 - Resultado legible: `Docs/Evidencias/RESULTADO_PRUEBAS.md`.
 - Generadores de captura: `GameplayEvidenceCapture`, `GameplayFlowTests`,
   `CharacterDisplayAlignmentTests`, `LegacyEvidenceCapture`.
@@ -304,5 +310,5 @@ Ver `Docs/PENDING.md` para el detalle. Resumen:
 ## 11. Enlaces
 
 - Repo: https://github.com/Jenifrutica/NitroRhythm_v1
-- Release v1.6: https://github.com/Jenifrutica/NitroRhythm_v1/releases/tag/v1.6
+- Release v1.6: https://github.com/Jenifrutica/NitroRhythm_v1/releases/tag/v1.7
 - Release v1.0 (referencia “antes”): https://github.com/Jenifrutica/NitroRhythm_v1/releases/tag/v1.0-prototype

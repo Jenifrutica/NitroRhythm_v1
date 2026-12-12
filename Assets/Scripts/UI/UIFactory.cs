@@ -698,7 +698,7 @@ namespace NitroRhythm.UI
 
         private void Update()
         {
-            _shown = Mathf.Lerp(_shown, _value, 1f - Mathf.Exp(-12f * Time.unscaledDeltaTime));
+            _shown = Mathf.Lerp(_shown, _value, 1f - Mathf.Exp(-12f * NitroRhythm.Core.UiTime.Delta));
             Apply();
         }
 

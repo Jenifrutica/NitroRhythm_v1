@@ -23,6 +23,9 @@ namespace NitroRhythm.World
 
         private Transform _follow;
         private Transform[] _bars;
+        private Transform[] _caps;
+        private float[] _peaks;
+        private Material[] _capMaterials;
         private float[] _levels;
         private int[] _bandStart;
         private Material[] _barMaterials;
@@ -51,6 +54,9 @@ namespace NitroRhythm.World
 
             int total = BarsPerWall * 2;
             _bars = new Transform[total];
+            _caps = new Transform[total];
+            _peaks = new float[total];
+            _capMaterials = new Material[BarsPerWall];
             _levels = new float[BarsPerWall];
             _barMaterials = new Material[BarsPerWall];
 
@@ -65,7 +71,8 @@ namespace NitroRhythm.World
             for (int b = 0; b < BarsPerWall; b++)
             {
                 Color c = Color.Lerp(_lowColor, _highColor, b / (float)(BarsPerWall - 1));
-                _barMaterials[b] = DomainMaterials.Glow(c * 0.25f, c, 1.8f);
+                _barMaterials[b] = DomainMaterials.Glow(c * 0.18f, c, 1.25f);
+                _capMaterials[b] = DomainMaterials.Glow(Color.white * 0.4f, Color.Lerp(c, Color.white, 0.55f), 3.2f);
             }
 
             float z = trackHalfWidth + WallDistance;
@@ -84,6 +91,18 @@ namespace NitroRhythm.World
                     bar.transform.localPosition = new Vector3(-WallBehind + b * BarSpacing, -3f, side == 0 ? z : -z);
                     bar.transform.localScale = new Vector3(BarSpacing * 0.7f, 1f, 1.4f);
                     _bars[side * BarsPerWall + b] = bar.transform;
+
+                    // Peak cap: a bright slab that jumps with the bar and falls back slowly (VU meter).
+                    GameObject cap = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                    cap.name = "EqCap";
+                    Destroy(cap.GetComponent<Collider>());
+                    Renderer capRenderer = cap.GetComponent<Renderer>();
+                    capRenderer.sharedMaterial = _capMaterials[b];
+                    capRenderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                    cap.transform.SetParent(transform, false);
+                    cap.transform.localScale = new Vector3(BarSpacing * 0.7f, 0.35f, 1.5f);
+                    cap.transform.localPosition = bar.transform.localPosition;
+                    _caps[side * BarsPerWall + b] = cap.transform;
                 }
             }
 
@@ -144,6 +163,9 @@ namespace NitroRhythm.World
                     bar.localScale = new Vector3(s.x, h, s.z);
                     Vector3 p = bar.localPosition;
                     bar.localPosition = new Vector3(p.x, -3f + h * 0.5f, p.z);
+                    int idx = side * BarsPerWall + b;
+                    _peaks[idx] = Mathf.Max(h, _peaks[idx] - 6f * Time.deltaTime);
+                    _caps[idx].localPosition = new Vector3(p.x, -3f + _peaks[idx] + 0.45f, p.z);
                 }
             }
 

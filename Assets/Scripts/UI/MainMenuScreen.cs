@@ -24,7 +24,7 @@ namespace NitroRhythm.UI
 
         /// <summary>The boot splash plays once per session (not every time the menu is reopened).</summary>
         private static bool _splashShown;
-        public const string Version = "v1.6";
+        public const string Version = "v1.7";
 
         private void Start()
         {
@@ -139,7 +139,7 @@ namespace NitroRhythm.UI
                 _music.GetSpectrumData(_spectrum, 0, FFTWindow.Blackman);
                 float bass = 0f;
                 for (int i = 0; i < 6; i++) bass += _spectrum[i];
-                _pulse = Mathf.Max(Mathf.Clamp01(bass * 6f), _pulse - Time.unscaledDeltaTime * 2.5f);
+                _pulse = Mathf.Max(Mathf.Clamp01(bass * 6f), _pulse - NitroRhythm.Core.UiTime.Delta * 2.5f);
             }
             if (_titleRoot != null)
             {

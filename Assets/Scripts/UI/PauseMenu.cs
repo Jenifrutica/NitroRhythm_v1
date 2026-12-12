@@ -98,7 +98,7 @@ namespace NitroRhythm.UI
             _group.alpha = 0f;
             while (t < 0.15f)
             {
-                t += Time.unscaledDeltaTime;
+                t += NitroRhythm.Core.UiTime.Delta;
                 _group.alpha = t / 0.15f;
                 yield return null;
             }

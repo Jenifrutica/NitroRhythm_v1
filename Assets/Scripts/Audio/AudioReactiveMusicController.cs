@@ -72,6 +72,7 @@ namespace NitroRhythm.Audio
         /// <summary>True once the race clock started and the music was re-synced to beat 0.</summary>
         public bool RaceStarted { get; private set; }
         private bool _sawIntro;
+        private bool _countingDown;
 
         /// <summary>
         /// The track is laid out on the beat grid of this music (one beat = cruise speed × beat length),
@@ -91,10 +92,18 @@ namespace NitroRhythm.Audio
         {
             // Race start = the domain's intro card (and the first-level guide) has been shown and closed.
             if (NitroRhythm.UI.LevelIntroCard.AnyShowing) _sawIntro = true;
-            if (IsReady && !RaceStarted && _sawIntro && Time.timeScale > 0.5f
-                && !NitroRhythm.UI.LevelIntroCard.AnyShowing && !NitroRhythm.UI.ControlsOverlay.IsOpen)
+            if (IsReady && !RaceStarted && !_countingDown && _sawIntro
+                && !NitroRhythm.UI.LevelIntroCard.AnyShowing && !NitroRhythm.UI.ControlsOverlay.IsOpen
+                && !NitroRhythm.UI.StoryScreen.IsPlaying)
             {
-                SyncToRaceStart();
+                // 3-2-1 at the tempo of this music, then the music starts on beat 0 with the race.
+                _countingDown = true;
+                if (Source != null) Source.Stop();
+                NitroRhythm.UI.RaceCountdown.Play(Analysis != null ? Analysis.SecondsPerBeat : 0.5f, () =>
+                {
+                    _countingDown = false;
+                    SyncToRaceStart();
+                });
             }
 
             if (Source == null || !Source.isPlaying) return;

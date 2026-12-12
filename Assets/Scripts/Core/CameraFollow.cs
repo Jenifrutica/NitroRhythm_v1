@@ -49,7 +49,7 @@ namespace NitroRhythm.Core
 
             Vector3 desiredPosition = Target.position + Target.rotation * Offset;
             float smoothTime = 1f / Mathf.Max(0.01f, Smoothing);
-            transform.position = Vector3.SmoothDamp(transform.position, desiredPosition, ref _velocity, smoothTime, Mathf.Infinity, Mathf.Min(Time.unscaledDeltaTime, 0.05f));
+            transform.position = Vector3.SmoothDamp(transform.position, desiredPosition, ref _velocity, smoothTime, Mathf.Infinity, Mathf.Min(NitroRhythm.Core.UiTime.Delta, 0.05f));
 
             if (LookAtTarget)
             {
@@ -69,14 +69,14 @@ namespace NitroRhythm.Core
                     NitroRhythm.Player.PlayerKartController kart = Target.GetComponent<NitroRhythm.Player.PlayerKartController>();
                     if (kart != null && kart.IsBoosting) boost = 5f;
                     float target = BaseFov + SpeedFovBoost * Mathf.Clamp01(speed / SpeedForMaxFov) + boost;
-                    _camera.fieldOfView = Mathf.Lerp(_camera.fieldOfView, target, 1f - Mathf.Exp(-4f * Mathf.Min(Time.unscaledDeltaTime, 0.05f)));
+                    _camera.fieldOfView = Mathf.Lerp(_camera.fieldOfView, target, 1f - Mathf.Exp(-4f * Mathf.Min(NitroRhythm.Core.UiTime.Delta, 0.05f)));
                 }
             }
 
             _shakeOffset = Vector3.zero;
             if (_shakeTime > 0f)
             {
-                _shakeTime -= Time.unscaledDeltaTime;
+                _shakeTime -= NitroRhythm.Core.UiTime.Delta;
                 float falloff = Mathf.Clamp01(_shakeTime / _shakeDuration);
                 _shakeOffset = Random.insideUnitSphere * (_shakeMagnitude * falloff);
                 transform.position += _shakeOffset;

@@ -61,7 +61,7 @@ namespace NitroRhythm.UI
             if (_rect == null) return;
 
             float targetScale = _pressed ? _pressScale : (_hovered ? _hoverScale : (Highlighted ? 1.03f : 1f));
-            float t = 1f - Mathf.Exp(-_speed * Time.unscaledDeltaTime);
+            float t = 1f - Mathf.Exp(-_speed * NitroRhythm.Core.UiTime.Delta);
             _rect.localScale = Vector3.Lerp(_rect.localScale, Vector3.one * targetScale, t);
 
             if (_image != null)

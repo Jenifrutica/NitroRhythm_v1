@@ -67,13 +67,15 @@ namespace NitroRhythm.Narrative
             _portrait = UIFactory.CreatePanel(card.transform, "Portrait", new Color(1f, 0.15f, 0.1f, 0.9f),
                 new Vector2(0f, 1f), new Vector2(0f, 1f), Vector2.zero, Vector2.zero);
             RectTransform portraitRect = _portrait.rectTransform;
-            portraitRect.sizeDelta = new Vector2(260f, 360f);
-            portraitRect.anchoredPosition = new Vector2(170f, -230f);
+            portraitRect.sizeDelta = new Vector2(240f, 320f);
+            portraitRect.anchoredPosition = new Vector2(160f, -210f);
+            _portrait.preserveAspect = true;
 
-            _speaker = UIFactory.CreateText(card.transform, "Speaker", "VOX NULL", 40f, Color.white);
+            // Name plate under the portrait.
+            _speaker = UIFactory.CreateText(_portrait.transform, "Speaker", "VOX NULL", 34f, Color.white);
             RectTransform speakerRect = _speaker.rectTransform;
-            speakerRect.sizeDelta = new Vector2(240f, 60f);
-            speakerRect.anchoredPosition = new Vector2(-190f, -40f);
+            speakerRect.sizeDelta = new Vector2(280f, 50f);
+            speakerRect.anchoredPosition = new Vector2(0f, -190f);
 
             _title = UIFactory.CreateText(card.transform, "Title", "", 30f, UIFactory.NeonGold);
             RectTransform titleRect = _title.rectTransform;
@@ -107,7 +109,9 @@ namespace NitroRhythm.Narrative
 
             _title.text = definition.title;
             _speaker.text = ResolveSpeakerName(definition.speaker);
-            _portrait.color = CharacterDefinition.ParseHex(definition.backgroundHex, new Color(0.6f, 0.1f, 0.1f));
+            Sprite art = NitroRhythm.UI.UIArt.RoundedPortrait(definition.speaker);
+            _portrait.sprite = art;
+            _portrait.color = art != null ? Color.white : CharacterDefinition.ParseHex(definition.backgroundHex, new Color(0.6f, 0.1f, 0.1f));
 
             SetVisible(true);
             ShowLine();
@@ -141,7 +145,7 @@ namespace NitroRhythm.Narrative
         {
             if (!_playing) return;
 
-            _timer += Time.unscaledDeltaTime;
+            _timer += NitroRhythm.Core.UiTime.Delta;
 
             bool advance = _timer >= _lineDuration
                 || Input.GetKeyDown(KeyCode.Space)

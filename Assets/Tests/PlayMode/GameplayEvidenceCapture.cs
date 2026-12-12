@@ -649,5 +649,153 @@ namespace NitroRhythm.Tests
             yield return Shot(dir, "r7_pausa.png");
             Time.timeScale = 1f;
         }
+
+
+        /// <summary>Round 8 evidence: 3-2-1 countdown, boost trails, hit sparks, goal confetti, equalizer peaks.</summary>
+        [UnityTest]
+        [Timeout(300000)]
+        public IEnumerator CaptureRound8Juice()
+        {
+            string dir = System.Environment.GetEnvironmentVariable("NITRO_SHOT_DIR");
+            if (string.IsNullOrEmpty(dir) || SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null)
+            {
+                Assert.Ignore("NITRO_SHOT_DIR no definido: captura de evidencias omitida.");
+            }
+            Directory.CreateDirectory(dir);
+            Screen.SetResolution(1280, 720, false);
+            Time.timeScale = 1f;
+            GameSession session = GameSession.EnsureExists();
+            session.Mode = GameMode.SinglePlayer;
+            session.P1CharacterId = "lyra";
+            session.BeginRun();
+            session.ControlsGuideShown = true;
+            session.CurrentLevelIndex = 1;
+            SceneManager.LoadScene(SceneFlow.Gameplay);
+            float guard = 0f;
+            while (!NitroRhythm.UI.RaceCountdown.IsRunning && guard < 15f) { yield return null; guard += Time.unscaledDeltaTime; }
+            yield return new WaitForSecondsRealtime(0.15f);
+            yield return Shot(dir, "r8_cuenta_regresiva.png");
+            guard = 0f;
+            while (Time.timeScale == 0f && guard < 8f) { yield return null; guard += Time.unscaledDeltaTime; }
+
+            TestSceneBootstrapper boot = TestSceneBootstrapper.Instance;
+            PlayerKartController kart = boot.Player1.GetComponent<PlayerKartController>();
+            ScriptedInputProvider drive = new ScriptedInputProvider();
+            kart.SetInputProvider(drive);
+            KartHealthSpeed.Invulnerable = true;
+            drive.SetDrive(1f, 0f);
+            yield return new WaitForSeconds(1.2f);
+            kart.ApplySpeedBoost(1.6f, 3f);
+            yield return new WaitForSeconds(0.6f);
+            yield return Shot(dir, "r8_turbo_estela.png");
+
+            Transform t = boot.Player1.transform;
+            Camera close = new GameObject("CloseUp").AddComponent<Camera>();
+            close.clearFlags = CameraClearFlags.Skybox;
+            close.fieldOfView = 45f;
+            NeonPostFx.Ensure();
+            close.transform.position = t.position - t.forward * 7f + t.right * 3.5f + Vector3.up * 2.4f;
+            close.transform.LookAt(t.position + Vector3.up * 0.8f);
+            RenderCamera(close, Path.Combine(dir, "r8_turbo_cerca.png"));
+
+            KartHealthSpeed.Invulnerable = false;
+            boot.Player1.GetComponent<KartHealthSpeed>().ApplyVillainHit(5f);
+            yield return new WaitForSeconds(0.08f);
+            close.transform.position = t.position - t.forward * 6f + t.right * 3f + Vector3.up * 2.2f;
+            close.transform.LookAt(t.position + Vector3.up * 0.8f);
+            RenderCamera(close, Path.Combine(dir, "r8_chispas_golpe.png"));
+
+            NitroRhythm.Player.KartFx.Confetti(t.position);
+            yield return new WaitForSeconds(0.35f);
+            close.transform.position = t.position + t.forward * 7f + t.right * 4f + Vector3.up * 3f;
+            close.transform.LookAt(t.position + Vector3.up * 1.6f);
+            RenderCamera(close, Path.Combine(dir, "r8_confeti_meta.png"));
+            Object.Destroy(close.gameObject);
+            Time.timeScale = 1f;
+        }
+
+
+        /// <summary>
+        /// Key art for the cover/poster: both heroes side by side, low front camera, the villain behind.
+        /// Writes keyart_wide.jpg (3840x2160) and keyart_tall.jpg (2160x3840) to NITRO_KEYART_DIR.
+        /// </summary>
+        [UnityTest]
+        [Timeout(300000)]
+        public IEnumerator CaptureKeyArt()
+        {
+            string dir = System.Environment.GetEnvironmentVariable("NITRO_KEYART_DIR");
+            if (string.IsNullOrEmpty(dir) || SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null)
+            {
+                Assert.Ignore("NITRO_KEYART_DIR no definido: arte de portada omitido.");
+            }
+            Directory.CreateDirectory(dir);
+            int[] domains = { 5 };   // Treble Spire: the chosen cover
+            foreach (int level in domains)
+            {
+                yield return KeyArtShot(dir, level);
+            }
+        }
+
+        private IEnumerator KeyArtShot(string dir, int level)
+        {
+            Time.timeScale = 1f;
+            GameSession session = GameSession.EnsureExists();
+            session.Mode = GameMode.TwoPlayerCoop;
+            session.P1CharacterId = "lyra";
+            session.P2CharacterId = "karel";
+            session.BeginRun();
+            session.ControlsGuideShown = true;
+            session.CurrentLevelIndex = level;
+            SceneManager.LoadScene(SceneFlow.Gameplay);
+            yield return null;
+            float guard = 0f;
+            while ((Time.timeScale == 0f || NitroRhythm.UI.RaceCountdown.IsRunning) && guard < 20f) { yield return null; guard += Time.unscaledDeltaTime; }
+            yield return new WaitForSeconds(0.3f);
+
+            TestSceneBootstrapper boot = TestSceneBootstrapper.Instance;
+            KartHealthSpeed.Invulnerable = true;
+            PlayerKartController k1 = boot.Player1.GetComponent<PlayerKartController>();
+            PlayerKartController k2 = boot.Player2.GetComponent<PlayerKartController>();
+            ScriptedInputProvider d1 = new ScriptedInputProvider(), d2 = new ScriptedInputProvider();
+            k1.SetInputProvider(d1);
+            k2.SetInputProvider(d2);
+            d1.SetDrive(1f, 0f);
+            d2.SetDrive(1f, 0f);
+            k1.ApplySpeedBoost(1.3f, 6f);
+            k2.ApplySpeedBoost(1.3f, 6f);
+            yield return new WaitForSeconds(0.8f);
+            // Freeze on a frame where both karts are on the ground and still on the track.
+            guard = 0f;
+            while (guard < 4f && !(k1.IsGrounded && k2.IsGrounded && boot.Player1.transform.position.y > -1f && boot.Player2.transform.position.y > -1f))
+            {
+                yield return null;
+                guard += Time.deltaTime;
+            }
+            Time.timeScale = 0f;
+
+            foreach (Canvas c in Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None)) c.enabled = false;
+            Vector3 a = boot.Player1.transform.position, b = boot.Player2.transform.position;
+            Vector3 mid = (a + b) * 0.5f;
+            Vector3 fwd = Vector3.right, right = Vector3.back;
+            Camera cam = new GameObject("KeyArtCam").AddComponent<Camera>();
+            cam.clearFlags = CameraClearFlags.Skybox;
+            cam.farClipPlane = 1200f;
+            NeonPostFx.Ensure();
+
+            // Front three-quarter, low: karts big, the domain's scenery behind them.
+            cam.fieldOfView = 34f;
+            cam.transform.position = mid + fwd * 9.5f + right * 4.5f + Vector3.up * 0.9f;
+            cam.transform.LookAt(mid + Vector3.up * 1.6f - fwd * 1.5f);
+            RenderCameraJpg(cam, Path.Combine(dir, $"keyart_{level}_wide.jpg"), 3840, 2160);
+
+            cam.fieldOfView = 64f;
+            cam.transform.position = mid + fwd * 12.5f + right * 2f + Vector3.up * 0.9f;
+            cam.transform.LookAt(mid + Vector3.up * 3.4f - fwd * 2f);
+            RenderCameraJpg(cam, Path.Combine(dir, $"keyart_{level}_tall.jpg"), 2160, 3840);
+
+            Object.Destroy(cam.gameObject);
+            KartHealthSpeed.Invulnerable = false;
+            Time.timeScale = 1f;
+        }
     }
 }

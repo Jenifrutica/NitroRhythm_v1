@@ -64,7 +64,7 @@ namespace NitroRhythm.Core
 
             UpdateWaitingMessage();
 
-            if (_insidePlayers.Count > 0) _graceTimer += Mathf.Min(Time.unscaledDeltaTime, 0.1f);
+            if (_insidePlayers.Count > 0) _graceTimer += Mathf.Min(NitroRhythm.Core.UiTime.Delta, 0.1f);
 
             if (AllActivePlayersInside() || _graceTimer >= GraceSeconds)
             {
@@ -125,6 +125,7 @@ namespace NitroRhythm.Core
             // The pilot cheers on the goal platform.
             NitroRhythm.Player.KartAnimator animator = kart.GetComponent<NitroRhythm.Player.KartAnimator>();
             if (animator != null && animator.Pilot != null) animator.Pilot.Celebrate(8f);
+            NitroRhythm.Player.KartFx.Confetti(kart.transform.position);
         }
 
         private void OnTriggerExit(Collider other)

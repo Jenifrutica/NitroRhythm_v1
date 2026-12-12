@@ -214,7 +214,7 @@ namespace NitroRhythm.UI
             const float HoldSeconds = 2.4f;
             while (!_skip)
             {
-                float dt = Time.unscaledDeltaTime;
+                float dt = NitroRhythm.Core.UiTime.Delta;
                 panelTime += dt;
                 Drift(backgrounds, panelTime, panel.Background == "*");
                 foreach (var (rect, _, toX) in portraits) rect.anchoredPosition = new Vector2(toX, -40f + Mathf.Sin(panelTime * 1.6f + toX) * 8f);
@@ -262,7 +262,7 @@ namespace NitroRhythm.UI
                 for (int i = 0; i < backgrounds.Count; i++)
                 {
                     Vector2 p = backgrounds[i].anchoredPosition;
-                    p.x -= 70f * Time.unscaledDeltaTime;
+                    p.x -= 70f * NitroRhythm.Core.UiTime.Delta;
                     if (p.x < -1700f) p.x += 760f * backgrounds.Count;
                     backgrounds[i].anchoredPosition = p;
                 }
@@ -324,7 +324,7 @@ namespace NitroRhythm.UI
             {
                 step(Mathf.Clamp01(t / duration));
                 yield return null;
-                t += Time.unscaledDeltaTime;
+                t += NitroRhythm.Core.UiTime.Delta;
             }
             step(1f);
         }

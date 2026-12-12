@@ -150,14 +150,14 @@ namespace NitroRhythm.UI
         {
             if (_pivot != null)
             {
-                _clock += Time.unscaledDeltaTime;
+                _clock += NitroRhythm.Core.UiTime.Delta;
                 float yaw = BaseYaw + (Definition != null ? Definition.modelYawOffset : 0f) + Mathf.Sin(_clock * _swaySpeed + _phase) * _swayAmplitude;
 
                 // Selection hop: a quick jump with a full turn and a squash on landing.
                 float hopY = 0f, squash = 1f;
                 if (_hop > 0f)
                 {
-                    _hop = Mathf.Max(0f, _hop - Time.unscaledDeltaTime / 0.7f);
+                    _hop = Mathf.Max(0f, _hop - NitroRhythm.Core.UiTime.Delta / 0.7f);
                     float k = 1f - _hop;                                   // 0 → 1 over the hop
                     hopY = Mathf.Sin(Mathf.Clamp01(k / 0.75f) * Mathf.PI) * 0.6f;
                     yaw += Mathf.SmoothStep(0f, 360f, Mathf.Clamp01(k / 0.75f));
@@ -168,7 +168,7 @@ namespace NitroRhythm.UI
                 _pivot.localScale = new Vector3(1f / Mathf.Sqrt(squash), squash, 1f / Mathf.Sqrt(squash));
             }
 
-            transform.localScale = Vector3.Lerp(transform.localScale, Vector3.one * (_scaleTarget * LayoutScale), 1f - Mathf.Exp(-8f * Time.unscaledDeltaTime));
+            transform.localScale = Vector3.Lerp(transform.localScale, Vector3.one * (_scaleTarget * LayoutScale), 1f - Mathf.Exp(-8f * NitroRhythm.Core.UiTime.Delta));
         }
 
         internal void RaiseClicked() => Clicked?.Invoke(this);

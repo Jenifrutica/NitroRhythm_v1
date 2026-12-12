@@ -65,7 +65,7 @@ namespace NitroRhythm.UI
         {
             if (_dots == null) return;
             float bass = AudioReactiveMusicController.Instance != null ? AudioReactiveMusicController.Instance.Bass : 0f;
-            float dt = Time.unscaledDeltaTime;
+            float dt = NitroRhythm.Core.UiTime.Delta;
 
             for (int i = 0; i < _dots.Length; i++)
             {
@@ -142,7 +142,7 @@ namespace NitroRhythm.UI
                     target = Mathf.PerlinNoise(i * 0.33f, Time.unscaledTime * 1.3f) * 0.55f + 0.08f;
                 }
 
-                _levels[i] = Mathf.Lerp(_levels[i], target, 1f - Mathf.Exp(-14f * Time.unscaledDeltaTime));
+                _levels[i] = Mathf.Lerp(_levels[i], target, 1f - Mathf.Exp(-14f * NitroRhythm.Core.UiTime.Delta));
                 _bars[i].sizeDelta = new Vector2(_bars[i].sizeDelta.x, 6f + _levels[i] * maxHeight);
             }
         }

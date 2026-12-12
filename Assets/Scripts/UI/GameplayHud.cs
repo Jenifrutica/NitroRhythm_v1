@@ -414,7 +414,7 @@ namespace NitroRhythm.UI
 
         private static void UpdateGauge(Image ring, TextMeshProUGUI text, float speed, float maxSpeed, Color baseColor)
         {
-            ring.fillAmount = Mathf.Lerp(ring.fillAmount, Mathf.Clamp01(speed / maxSpeed), 1f - Mathf.Exp(-10f * Time.unscaledDeltaTime));
+            ring.fillAmount = Mathf.Lerp(ring.fillAmount, Mathf.Clamp01(speed / maxSpeed), 1f - Mathf.Exp(-10f * NitroRhythm.Core.UiTime.Delta));
             text.text = Mathf.RoundToInt(speed * 3.6f).ToString();
             ring.color = Color.Lerp(baseColor, UIFactory.NeonGold, Mathf.Clamp01((speed / maxSpeed - 0.6f) * 2.5f));
         }

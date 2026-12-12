@@ -253,7 +253,10 @@ namespace NitroRhythm.Tests
             Object.FindFirstObjectByType<NitroRhythm.UI.ControlsOverlay>().Close();
             yield return null;
             Assert.IsFalse(NitroRhythm.UI.ControlsOverlay.IsOpen);
-            Assert.AreEqual(1f, Time.timeScale, "Al cerrar la guía el juego corre.");
+            // After the guide comes the 3-2-1 countdown; then the race runs.
+            float countdown = 0f;
+            while (Time.timeScale == 0f && countdown < 6f) { yield return null; countdown += Time.unscaledDeltaTime; }
+            Assert.AreEqual(1f, Time.timeScale, "Al cerrar la guía (y tras la cuenta regresiva) el juego corre.");
 
             // The second level of the same run goes straight to the race (no guide again).
             session.CurrentLevelIndex = 2;

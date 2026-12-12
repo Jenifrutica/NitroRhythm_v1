@@ -11,6 +11,9 @@ Prototipo funcional desarrollado en **Unity 6 (URP)** como evidencia del program
 
 ---
 
+
+**Tráiler y portada:** [`Docs/Marketing/`](Docs/Marketing/) (tráiler 720p, portada y cartel; tráiler 1080p y versiones 4K en el Release v1.7).
+
 ## 🧭 Para agentes y desarrolladores
 
 Si llegas nuevo al proyecto, empieza por estos documentos:
@@ -118,7 +121,7 @@ por lo que la demo funciona siempre (incluso en WebGL).
 - **Unity 6000.5.8f1** (URP 17).
 - **Input System** + backend legacy (para WebGL).
 - **TextMeshPro** (UI Canvas).
-- **Unity Test Framework** (NUnit) — 86 pruebas automáticas (82 PlayMode, de ellas 14 generadores de capturas, + 4 EditMode).
+- **Unity Test Framework** (NUnit) — 90 pruebas automáticas (86 PlayMode, de ellas 17 generadores de capturas/tráiler, + 4 EditMode).
 - **Blender 5.2** (bpy) para generar/exportar modelos.
 
 ---
@@ -145,7 +148,7 @@ Assets/
     Player/       PlayerKartController, salud/velocidad, bot
     UI/           UIFactory + menú, selección 3D, opciones, pausa, HUD, resultados
   Tests/
-    PlayMode/     68 pruebas de sistemas en ejecución (+ 14 generadores de capturas)
+    PlayMode/     69 pruebas de sistemas en ejecución (+ 17 generadores de capturas y tráiler)
     EditMode/     4 pruebas de escenas/recursos
 Tools/            Scripts de Blender (modelos) y de documentos
 ```
@@ -174,7 +177,7 @@ funciona en cualquier hosting estático).
 # O por línea de comandos:
 Unity -batchmode -runTests -testPlatform PlayMode -projectPath <ruta>
 ```
-Resultado actual: **72/72 en verde** (68 PlayMode + 4 EditMode; 14 generadores omitidos) (detalle en [`Docs/Evidencias/RESULTADO_PRUEBAS.md`](Docs/Evidencias/RESULTADO_PRUEBAS.md)).
+Resultado actual: **73/73 en verde** (69 PlayMode + 4 EditMode; 17 generadores omitidos) (detalle en [`Docs/Evidencias/RESULTADO_PRUEBAS.md`](Docs/Evidencias/RESULTADO_PRUEBAS.md)).
 
 ### Regenerar modelos (Blender)
 ```bash
