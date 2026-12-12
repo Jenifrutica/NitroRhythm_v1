@@ -512,5 +512,142 @@ namespace NitroRhythm.Tests
             yield return new WaitForSecondsRealtime(2f);
             Time.timeScale = 1f;
         }
+
+
+        /// <summary>
+        /// Showcase renders of the 7 domains (no HUD, cinematic camera) used by the domain intro cards,
+        /// the level transition and the story screens. Runs only with NITRO_DOMAIN_SHOTS set to the
+        /// output folder (Assets/Resources/NitroRhythm/UI/DomainShots).
+        /// </summary>
+        [UnityTest]
+        [Timeout(600000)]
+        public IEnumerator CaptureDomainShowcase()
+        {
+            string dir = System.Environment.GetEnvironmentVariable("NITRO_DOMAIN_SHOTS");
+            if (string.IsNullOrEmpty(dir) || SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null)
+            {
+                Assert.Ignore("NITRO_DOMAIN_SHOTS no definido: vistas de dominios omitidas.");
+            }
+            Directory.CreateDirectory(dir);
+
+            NitroRhythm.Data.LevelDefinition[] levels = NitroRhythm.Data.PrototypeData.Instance.PlayableLevels;
+            GameSession session = GameSession.EnsureExists();
+            for (int i = 0; i < levels.Length; i++)
+            {
+                Time.timeScale = 1f;
+                session.Mode = GameMode.SinglePlayer;
+                session.P1CharacterId = i % 2 == 0 ? "lyra" : "karel";
+                session.BeginRun();
+                session.ControlsGuideShown = true;
+                session.CurrentLevelIndex = i + 1;
+                SceneManager.LoadScene(SceneFlow.Gameplay);
+                yield return new WaitForSecondsRealtime(0.6f);
+                float guard = 0f;
+                while (Time.timeScale == 0f && guard < 12f) { yield return null; guard += Time.unscaledDeltaTime; }
+                Time.timeScale = 1f;
+
+                TestSceneBootstrapper boot = TestSceneBootstrapper.Instance;
+                ScriptedInputProvider drive = new ScriptedInputProvider();
+                boot.Player1.GetComponent<PlayerKartController>().SetInputProvider(drive);
+                KartHealthSpeed health = boot.Player1.GetComponent<KartHealthSpeed>();
+                drive.SetDrive(1f, 0f);
+                yield return new WaitForSecondsRealtime(1.4f);
+                drive.SetDrive(1f, 0.35f);
+                yield return new WaitForSecondsRealtime(0.35f);
+
+                foreach (Canvas c in Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None)) c.enabled = false;
+                Transform kart = boot.Player1.transform;
+                Camera cam = new GameObject("ShowcaseCam").AddComponent<Camera>();
+                cam.clearFlags = CameraClearFlags.Skybox;
+                cam.fieldOfView = 50f;
+                cam.farClipPlane = 900f;
+                NeonPostFx.Ensure();   // turns post-processing on for every camera, this one included
+                cam.transform.position = kart.position + new Vector3(-11f, 6.5f, -9f);
+                cam.transform.LookAt(kart.position + new Vector3(14f, 1.2f, 0f));
+                yield return null;
+                RenderCameraJpg(cam, Path.Combine(dir, levels[i].id + ".jpg"));
+                Object.Destroy(cam.gameObject);
+            }
+            Time.timeScale = 1f;
+        }
+
+        private static void RenderCameraJpg(Camera cam, string path, int width = 1600, int height = 900)
+        {
+            RenderTexture rt = new RenderTexture(width, height, 24);
+            cam.targetTexture = rt;
+            cam.Render();
+            RenderTexture.active = rt;
+            Texture2D tex = new Texture2D(width, height, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0, 0, width, height), 0, 0);
+            tex.Apply();
+            RenderTexture.active = null;
+            cam.targetTexture = null;
+            File.WriteAllBytes(path, tex.EncodeToJPG(88));
+            Object.Destroy(tex);
+            rt.Release();
+        }
+
+
+        /// <summary>Round 7 evidence: boot splash, menu, credits, story intro/ending and pause.</summary>
+        [UnityTest]
+        [Timeout(600000)]
+        public IEnumerator CaptureRound7Screens()
+        {
+            string dir = System.Environment.GetEnvironmentVariable("NITRO_SHOT_DIR");
+            if (string.IsNullOrEmpty(dir) || SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null)
+            {
+                Assert.Ignore("NITRO_SHOT_DIR no definido: captura de evidencias omitida.");
+            }
+            Directory.CreateDirectory(dir);
+            Screen.SetResolution(1280, 720, false);
+            Time.timeScale = 1f;
+
+            SceneManager.LoadScene(SceneFlow.MainMenu);
+            yield return new WaitForSecondsRealtime(0.25f);
+            yield return Shot(dir, "r7_splash_1.png");
+            yield return new WaitForSecondsRealtime(1.6f);
+            yield return Shot(dir, "r7_splash_2.png");
+            yield return new WaitForSecondsRealtime(2.8f);
+            yield return Shot(dir, "r7_menu.png");
+            Object.FindFirstObjectByType<CreditsPanel>().Show();
+            yield return new WaitForSecondsRealtime(3f);
+            yield return Shot(dir, "r7_creditos.png");
+
+            StoryScreen.Play(StoryScreen.Story.Intro, () => { });
+            float[] at = { 1.2f, 6.5f, 13f, 19.5f };
+            float elapsed = 0f;
+            for (int i = 0; i < at.Length; i++)
+            {
+                yield return new WaitForSecondsRealtime(at[i] - elapsed);
+                elapsed = at[i];
+                yield return Shot(dir, $"r7_historia_{i + 1}.png");
+            }
+            float guard = 0f;
+            while (StoryScreen.IsPlaying && guard < 30f) { yield return null; guard += Time.unscaledDeltaTime; }
+
+            StoryScreen.Play(StoryScreen.Story.Ending, () => { });
+            yield return new WaitForSecondsRealtime(3.5f);
+            yield return Shot(dir, "r7_final_1.png");
+            yield return new WaitForSecondsRealtime(11f);
+            yield return Shot(dir, "r7_final_3.png");
+            guard = 0f;
+            while (StoryScreen.IsPlaying && guard < 30f) { yield return null; guard += Time.unscaledDeltaTime; }
+
+            GameSession session = GameSession.EnsureExists();
+            session.Mode = GameMode.TwoPlayerCoop;
+            session.BeginRun();
+            session.ControlsGuideShown = true;
+            session.CurrentLevelIndex = 2;
+            SceneManager.LoadScene(SceneFlow.Gameplay);
+            yield return new WaitForSecondsRealtime(0.4f);
+            yield return Shot(dir, "r7_tarjeta_dominio.png");
+            guard = 0f;
+            while (Time.timeScale == 0f && guard < 12f) { yield return null; guard += Time.unscaledDeltaTime; }
+            yield return new WaitForSecondsRealtime(1f);
+            Object.FindFirstObjectByType<PauseMenu>().SendMessage("Toggle");
+            yield return new WaitForSecondsRealtime(0.5f);
+            yield return Shot(dir, "r7_pausa.png");
+            Time.timeScale = 1f;
+        }
     }
 }

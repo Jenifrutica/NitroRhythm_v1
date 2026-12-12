@@ -239,7 +239,7 @@ namespace NitroRhythm.UI
         private RectTransform NextCard(LevelDefinition next, Color accent, int nextIndex, int total, GameSession session)
         {
             Image card = UIFactory.CreateCard(_root, "NextCard", new Color(0.04f, 0.04f, 0.1f, 0.95f), accent, new Vector2(980f, 150f), new Vector2(0f, -640f));
-            Sprite art = UIArt.RoundedDomain(next.id);
+            Sprite art = UIArt.RoundedDomainShot(next.id);
             if (art != null)
             {
                 Image pic = UIFactory.CreatePanel(card.transform, "Art", Color.white, Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero);

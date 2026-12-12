@@ -330,6 +330,8 @@ namespace NitroRhythm.Core
             cutscene.AddComponent<CutsceneController>();
             cutscene.AddComponent<DialogueSystem>();
 
+            systems.AddComponent<DemoHotkeys>();   // F5 next domain, F6 invulnerable (live presentations)
+
             GameObject hud = new GameObject("GameplayHud");
             hud.transform.SetParent(systems.transform, false);
             hud.AddComponent<GameplayHud>();

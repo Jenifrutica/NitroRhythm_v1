@@ -57,6 +57,9 @@ const { chromium } = require("playwright-core");
   await shot("s5_seleccion_con_cancion");
 
   await at(0, -475);                          // INICIAR CARRERA
+  await page.waitForTimeout(2500);
+  await shot("s5b_historia");
+  await page.keyboard.press("Escape");        // skip the story intro
   for (let k = 0; k < 4; k++) { await page.waitForTimeout(1200); await shot(`s6_intro_${k}`); }
   // Space closes the domain card and, on the first domain, the controls guide.
   for (let k = 0; k < 3; k++) { await page.keyboard.press("Space"); await page.waitForTimeout(1500); }

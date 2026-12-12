@@ -182,9 +182,12 @@ namespace NitroRhythm.Player
         }
 
         /// <summary>Applies a villain hit: health loss, speed slow and flash feedback.</summary>
+        /// <summary>Presentation mode (F6): the villain's hits do nothing.</summary>
+        public static bool Invulnerable { get; set; }
+
         public void ApplyVillainHit(float damage)
         {
-            if (IsDown) return;   // already K.O.
+            if (IsDown || Invulnerable) return;   // already K.O., or demo invulnerability
             float amount = damage <= 0f ? _hitDamage : damage;
             _health = Mathf.Max(0f, _health - amount);
 

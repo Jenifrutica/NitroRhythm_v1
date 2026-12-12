@@ -118,7 +118,7 @@ por lo que la demo funciona siempre (incluso en WebGL).
 - **Unity 6000.5.8f1** (URP 17).
 - **Input System** + backend legacy (para WebGL).
 - **TextMeshPro** (UI Canvas).
-- **Unity Test Framework** (NUnit) — 79 pruebas automáticas (75 PlayMode, de ellas 12 generadores de capturas, + 4 EditMode).
+- **Unity Test Framework** (NUnit) — 86 pruebas automáticas (82 PlayMode, de ellas 14 generadores de capturas, + 4 EditMode).
 - **Blender 5.2** (bpy) para generar/exportar modelos.
 
 ---
@@ -145,7 +145,7 @@ Assets/
     Player/       PlayerKartController, salud/velocidad, bot
     UI/           UIFactory + menú, selección 3D, opciones, pausa, HUD, resultados
   Tests/
-    PlayMode/     63 pruebas de sistemas en ejecución (+ 12 generadores de capturas)
+    PlayMode/     68 pruebas de sistemas en ejecución (+ 14 generadores de capturas)
     EditMode/     4 pruebas de escenas/recursos
 Tools/            Scripts de Blender (modelos) y de documentos
 ```
@@ -174,7 +174,7 @@ funciona en cualquier hosting estático).
 # O por línea de comandos:
 Unity -batchmode -runTests -testPlatform PlayMode -projectPath <ruta>
 ```
-Resultado actual: **67/67 en verde** (63 PlayMode + 4 EditMode; 12 generadores omitidos) (detalle en [`Docs/Evidencias/RESULTADO_PRUEBAS.md`](Docs/Evidencias/RESULTADO_PRUEBAS.md)).
+Resultado actual: **72/72 en verde** (68 PlayMode + 4 EditMode; 14 generadores omitidos) (detalle en [`Docs/Evidencias/RESULTADO_PRUEBAS.md`](Docs/Evidencias/RESULTADO_PRUEBAS.md)).
 
 ### Regenerar modelos (Blender)
 ```bash
@@ -225,7 +225,8 @@ cd NitroRhythm && python3 -m http.server 8080
 - [x] Audio reactivo, 4 modos, combate, checkpoints.
 - [x] Narrativa data-driven y 10 dominios.
 - [x] Modelos 3D texturizados + post-proceso neón.
-- [x] 67/67 pruebas automatizadas en verde.
+- [x] 72/72 pruebas automatizadas en verde.
+- [x] Historia animada (inicio y final), logo de inicio, créditos y atajos de demostración (ver `Docs/PRESENTACION.md`).
 - [x] Pista al compás, pilotos con huesos y animaciones, transición 2D entre dominios.
 - [x] Ejecutables para Windows, Linux y macOS + versión web (ver `Docs/DEPLOY.md`).
 - [x] Canciones locales del jugador (web y Linux): la pista se arma con la canción.

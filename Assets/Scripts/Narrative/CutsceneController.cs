@@ -156,7 +156,7 @@ namespace NitroRhythm.Narrative
                 NitroRhythm.UI.LevelTransition.Play(cleared, () =>
                 {
                     if (session.AdvanceLevel()) SceneFlow.LoadGameplay();
-                    else SceneFlow.LoadResults();
+                    else NitroRhythm.UI.StoryScreen.Play(NitroRhythm.UI.StoryScreen.Story.Ending, SceneFlow.LoadResults);
                 });
                 return;
             }

@@ -88,8 +88,8 @@ namespace NitroRhythm.UI
 
             GameSession songSession = GameSession.Instance;
             string subtitleText = songSession != null && songSession.HasUserSong
-                ? $"Renacimiento de Harmonya  —  al ritmo de «{songSession.UserSong.Name}» ({Mathf.RoundToInt(songSession.UserSong.Analysis.bpm)} BPM)"
-                : "Renacimiento de Harmonya  —  fin del prototipo";
+                ? $"Renacimiento de Harmonya  ·  al ritmo de «{songSession.UserSong.Name}» ({Mathf.RoundToInt(songSession.UserSong.Analysis.bpm)} BPM)"
+                : "Renacimiento de Harmonya  ·  ¡gracias por jugar!";
             TextMeshProUGUI subtitle = UIFactory.CreateLabel(canvas.transform, "Subtitle", subtitleText, 30f, UIFactory.TextSoft, TextAlignmentOptions.Left);
             subtitle.enableWordWrapping = false;
             subtitle.overflowMode = TextOverflowModes.Ellipsis;

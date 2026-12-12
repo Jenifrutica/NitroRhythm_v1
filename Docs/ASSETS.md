@@ -102,6 +102,12 @@ Bassline Abyss, Arpeggion y Void Crescendo.
 
 ---
 
+## 6b. Vistas de dominios (`UI/DomainShots/`)
+
+Renders 1600x900 de cada dominio en carrera (sin HUD), generados por la prueba
+`GameplayEvidenceCapture.CaptureDomainShowcase` con `NITRO_DOMAIN_SHOTS` apuntando a esta carpeta.
+Se usan en las tarjetas de dominio, la transición y la historia (`UIArt.DomainShot`).
+
 ## 7. Fuentes (`Fonts/` y `Assets/Fonts/`)
 
 | Fuente | Uso | Licencia |

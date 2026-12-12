@@ -80,6 +80,14 @@ namespace NitroRhythm.UI
             return sprite;
         }
 
+        /// <summary>In-game render of a domain (Resources/NitroRhythm/UI/DomainShots), made by the
+        /// CaptureDomainShowcase generator; null when it does not exist.</summary>
+        public static Sprite DomainShot(string domainId) => Load($"NitroRhythm/UI/DomainShots/{domainId}");
+
+        /// <summary>The in-game render with rounded corners, or the concept illustration if there is no render.</summary>
+        public static Sprite RoundedDomainShot(string domainId, float cornerFraction = 0.05f)
+            => Rounded($"NitroRhythm/UI/DomainShots/{domainId}", cornerFraction) ?? RoundedDomain(domainId);
+
         /// <summary>Concept-art illustration of a domain (isometric board).</summary>
         public static Sprite Domain(string domainId) => Load($"NitroRhythm/UI/Domains/{domainId}");
     }

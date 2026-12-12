@@ -24,7 +24,7 @@ namespace NitroRhythm.UI
             _canvas = UIFactory.CreateCanvas("PauseCanvas", 100);
             _canvas.transform.SetParent(transform, false);
 
-            Image dim = UIFactory.CreatePanel(_canvas.transform, "Dim", new Color(0.01f, 0.01f, 0.04f, 0.72f),
+            Image dim = UIFactory.CreatePanel(_canvas.transform, "Dim", new Color(0.01f, 0.01f, 0.04f, 0.86f),
                 Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
             _panel = dim.gameObject;
             _group = _panel.AddComponent<CanvasGroup>();
@@ -82,6 +82,14 @@ namespace NitroRhythm.UI
                 _panel.SetActive(false);
             }
             Time.timeScale = _paused ? 0f : 1f;
+            SetHudVisible(!_paused);
+        }
+
+        /// <summary>The HUD (timer, score) showed through the pause title: hide it while paused.</summary>
+        private static void SetHudVisible(bool visible)
+        {
+            GameObject hud = GameObject.Find("HudCanvas");
+            if (hud != null && hud.TryGetComponent(out Canvas canvas)) canvas.enabled = visible;
         }
 
         private IEnumerator FadeIn()
@@ -102,6 +110,7 @@ namespace NitroRhythm.UI
             _paused = false;
             _panel.SetActive(false);
             Time.timeScale = 1f;
+            SetHudVisible(true);
         }
 
         private void Restart()

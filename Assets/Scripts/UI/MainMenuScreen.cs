@@ -16,6 +16,15 @@ namespace NitroRhythm.UI
         private OptionsPanel _options;
         private AudioSource _music;
         private RectTransform _titleRoot;
+        private CreditsPanel _credits;
+        private readonly System.Collections.Generic.List<RectTransform> _buttons = new System.Collections.Generic.List<RectTransform>();
+        private readonly float[] _spectrum = new float[64];
+        private float _pulse;
+        private float _openedAt;
+
+        /// <summary>The boot splash plays once per session (not every time the menu is reopened).</summary>
+        private static bool _splashShown;
+        public const string Version = "v1.6";
 
         private void Start()
         {
@@ -24,6 +33,12 @@ namespace NitroRhythm.UI
             BuildStage();
             BuildMusic();
             BuildUI();
+            _openedAt = Time.unscaledTime;
+            if (!_splashShown)
+            {
+                _splashShown = true;
+                BootSplash.Play(_canvas.transform);
+            }
         }
 
         private void BuildMusic()
@@ -91,17 +106,21 @@ namespace NitroRhythm.UI
 
             MenuButton("JUGAR", UIIcons.Play, UIFactory.NeonCyan, 20f, OnPlay);
             MenuButton("OPCIONES", UIIcons.Settings, UIFactory.NeonGold, -78f, OnOptions);
-            MenuButton("SALIR", UIIcons.Close, UIFactory.NeonRed, -176f, OnExit);
+            MenuButton("CRÉDITOS", UIIcons.Star, UIFactory.NeonPink, -176f, OnCredits);
+            MenuButton("SALIR", UIIcons.Close, UIFactory.NeonRed, -274f, OnExit);
 
             UIEqualizer.Create(_canvas.transform, _music, UIFactory.NeonCyan, 36, new Vector2(720f, 70f), new Vector2(94f, 40f), new Vector2(0f, 0f));
 
             TextMeshProUGUI credit = UIFactory.CreateLabel(_canvas.transform, "Credit",
-                "SENA  ·  GA5-220501087  ·  Prototipo funcional", 22f, new Color(0.65f, 0.7f, 0.85f), TextAlignmentOptions.Right);
+                $"SENA  ·  Desarrollo de Videojuegos y Entornos Interactivos  ·  {Version}", 22f, new Color(0.65f, 0.7f, 0.85f), TextAlignmentOptions.Right);
             Anchor(credit.rectTransform, new Vector2(1f, 0f), new Vector2(-40f, 36f), new Vector2(900f, 30f));
 
             _options = gameObject.AddComponent<OptionsPanel>();
             _options.Build(_canvas.transform);
             _options.Hide();
+
+            _credits = gameObject.AddComponent<CreditsPanel>();
+            _credits.Build(_canvas.transform);
         }
 
         private void MenuButton(string label, string icon, Color accent, float y, UnityEngine.Events.UnityAction action)
@@ -109,14 +128,33 @@ namespace NitroRhythm.UI
             UnityEngine.UI.Button button = UIFactory.CreateButton(_canvas.transform, label, Vector2.zero, new Vector2(470f, 84f), accent, action, icon);
             RectTransform rect = button.GetComponent<RectTransform>();
             Anchor(rect, new Vector2(0f, 0.5f), new Vector2(94f, y - 30f), new Vector2(470f, 84f));
+            _buttons.Add(rect);
         }
 
         private void Update()
         {
+            // The logo breathes and kicks with the bass of the menu music.
+            if (_music != null && _music.isPlaying)
+            {
+                _music.GetSpectrumData(_spectrum, 0, FFTWindow.Blackman);
+                float bass = 0f;
+                for (int i = 0; i < 6; i++) bass += _spectrum[i];
+                _pulse = Mathf.Max(Mathf.Clamp01(bass * 6f), _pulse - Time.unscaledDeltaTime * 2.5f);
+            }
             if (_titleRoot != null)
             {
-                float s = 1f + Mathf.Sin(Time.unscaledTime * 2.2f) * 0.012f;
+                float s = 1f + Mathf.Sin(Time.unscaledTime * 2.2f) * 0.01f + _pulse * 0.035f;
                 _titleRoot.localScale = new Vector3(s, s, 1f);
+            }
+
+            // Buttons slide in one after another when the menu opens (after the splash on first boot).
+            float since = Time.unscaledTime - _openedAt - (BootSplash.IsPlaying ? 99f : 0f);
+            for (int i = 0; i < _buttons.Count; i++)
+            {
+                float k = Mathf.Clamp01((since - 0.15f - i * 0.09f) / 0.45f);
+                float e = 1f - Mathf.Pow(1f - k, 3f);
+                Vector2 p = _buttons[i].anchoredPosition;
+                _buttons[i].anchoredPosition = new Vector2(Mathf.Lerp(-560f, 94f, e), p.y);
             }
         }
 
@@ -131,6 +169,7 @@ namespace NitroRhythm.UI
 
         private void OnPlay() => SceneFlow.LoadCharacterSelect();
         private void OnOptions() => _options.Show();
+        private void OnCredits() => _credits.Show();
 
         private void OnExit()
         {

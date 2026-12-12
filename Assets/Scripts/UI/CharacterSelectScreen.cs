@@ -398,7 +398,9 @@ namespace NitroRhythm.UI
             _session.P1CharacterId = _p1;
             _session.P2CharacterId = _p2;
             _session.P3CharacterId = "vox";
-            SceneFlow.StartNewRun();
+            // A new run opens with the animated story (skippable with Esc).
+            if (StoryScreen.IsPlaying) return;
+            StoryScreen.Play(StoryScreen.Story.Intro, SceneFlow.StartNewRun);
         }
     }
 }

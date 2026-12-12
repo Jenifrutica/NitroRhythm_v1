@@ -18,7 +18,7 @@
   de 1–3 jugadores. Evidencia SENA **GA5-220501087**.
 - **Estado:** jugable, 4 escenas, 7 dominios, build WebGL/Linux, **canciones locales del
   jugador**, pista al compás, pilotos con huesos y animaciones, transición 2D y ejecutables
-  Linux/Windows/macOS/Web (ronda 6). Pruebas: 75 PlayMode (63 OK, 12 omitidas) + 4 EditMode OK, 0 fallos (2026-11-14).
+  Linux/Windows/macOS/Web (ronda 6), historia animada, logo, créditos y atajos de demo (ronda 7). Pruebas: 82 PlayMode (68 OK, 14 omitidas) + 4 EditMode OK, 0 fallos (2026-12-12).
 - **Repo:** https://github.com/Jenifrutica/NitroRhythm_v1 (público) · `main` limpio.
 - **Release:** https://github.com/Jenifrutica/NitroRhythm_v1/releases/tag/v1.5 (Web, Windows, Linux, macOS)
 - **No hay nada pendiente de commit.** `git status` vacío.
@@ -109,6 +109,9 @@ Assets/Tests/    10 archivos de prueba (PlayMode + EditMode)
 | `World/MusicVisualizer.cs` | Muros-ecualizador + luz/bloom/bordes/líneas de pulso que laten con la música. |
 | `Player/PilotAnimator.cs` | Clips esqueléticos del piloto con Playables (FBX **Generic**; Legacy desplaza al piloto). |
 | `Player/KartWheelRig.cs` | Huesos de rueda creados al cargar el kart (no reexportar los FBX de kart). |
+| `UI/StoryScreen.cs` | Historia animada 2D: introducción (al iniciar partida) y final (tras el dominio 7). |
+| `UI/BootSplash.cs` / `UI/CreditsPanel.cs` | Logo de inicio (una vez por sesión) y créditos del menú. |
+| `Core/DemoHotkeys.cs` | Atajos de presentación: F5 termina el dominio, F6 invulnerable. |
 | `UI/LevelTransition.cs` | Animación 2D “¡DOMINIO SUPERADO!” + mapa de dominios entre niveles. |
 
 ---
@@ -182,8 +185,8 @@ Carga: `Resources.Load<TextAsset>("NitroRhythm/prototype_data")` → `PrototypeD
 
 ## 6. Pruebas y verificación
 
-- **Última ejecución completa (2026-11-14, ronda 6)**: PlayMode 75 casos → **63 OK, 0 fallos,
-  12 omitidos** (generadores de capturas que solo corren con `NITRO_SHOT_DIR`);
+- **Última ejecución completa (2026-12-12, ronda 7)**: PlayMode 82 casos → **68 OK, 0 fallos,
+  14 omitidos** (generadores de capturas que solo corren con `NITRO_SHOT_DIR`);
   **EditMode** 4 OK. Detalle: `Docs/Evidencias/RESULTADO_PRUEBAS.md`.
 - La batería completa tarda ~2 min. Las pruebas que cargan `02_Gameplay` con
   `BeginRun()` deben poner `ControlsGuideShown = true`: la guía del primer nivel pausa

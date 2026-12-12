@@ -2,6 +2,21 @@
 
 Historial de rondas de desarrollo. Fechas del entorno de trabajo.
 
+## Ronda 7 — Lista para presentar (2026-12-12)
+
+- **Historia animada 2D** (`StoryScreen`): introducción al iniciar la partida (Harmonya, Vox Null,
+  los héroes, la persecución) y final después del dominio 7 (Harmonya renace), con barras de cine,
+  fondos en movimiento, retratos y texto que se escribe solo (Espacio avanza, Esc salta).
+- **Logo de inicio** (`BootSplash`): "SENA presenta" y el logo NITRO RHYTHM con destello.
+- **Menú**: botón CRÉDITOS (`CreditsPanel`, créditos en rodillo), logo que late con la música,
+  botones que entran animados, versión v1.6.
+- **Vistas reales de los 7 dominios** (`UI/DomainShots`, generador `CaptureDomainShowcase`) en las
+  tarjetas de dominio, la transición y la historia, en lugar de las hojas de diseño.
+- **Pausa** sin el HUD encima; **resultados** con "¡gracias por jugar!".
+- **Atajos de demostración** (`DemoHotkeys`): F5 termina el dominio, F6 invulnerable.
+- Corrección: una historia que terminaba marcaba como terminada a la siguiente.
+- Pruebas: 82 PlayMode (68 OK, 14 generadores omitidos) + 4 EditMode, 0 fallos. Guion en `Docs/PRESENTACION.md`.
+
 ## Ronda 6 — Pista al compás, huesos y animaciones, transición 2D y todas las plataformas (2026-11-14)
 
 - **Pista al compás**: cada pulso mide lo que el kart recorre a velocidad crucero (34 u/s);

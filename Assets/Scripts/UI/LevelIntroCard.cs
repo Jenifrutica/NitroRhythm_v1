@@ -57,7 +57,7 @@ namespace NitroRhythm.UI
             UIAmbient.Create(canvas.transform, accent, Color.Lerp(accent, Color.white, 0.5f), 26);
 
             // ---- right: the domain illustration in a rounded, framed card (aspect ratio kept)
-            Sprite art = def != null ? (UIArt.RoundedDomain(def.id) ?? UIArt.Domain(def.id)) : null;
+            Sprite art = def != null ? (UIArt.RoundedDomainShot(def.id) ?? UIArt.Domain(def.id)) : null;
             // The frame follows the illustration's own proportions (no empty bands around it).
             float artAspect = art != null ? art.rect.width / art.rect.height : 1.6f;
             float cardHeight = Mathf.Clamp(820f / artAspect + 44f, 420f, 640f);
